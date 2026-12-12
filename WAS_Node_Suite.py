@@ -540,13 +540,13 @@ def nsp_parse(text, seed=0, noodle_key='__', nspterminology=None, pantry_path=No
         if pantry_path is None:
             pantry_path = DEFAULT_NSP_PANTRY_PATH
         if not os.path.exists(pantry_path):
-            response = urlopen('https://raw.githubusercontent.com/ltdrdata/noodle-soup-prompts/main/nsp_pantry.json')
-            tmp_pantry = json.loads(response.read())
-            # Dump JSON locally
-            pantry_serialized = json.dumps(tmp_pantry, indent=4)
-            with open(pantry_path, "w") as f:
-                f.write(pantry_serialized)
-            del response, tmp_pantry
+            _bundled_pantry = os.path.join(WAS_SUITE_ROOT, 'nsp_pantry.json')
+            if os.path.exists(_bundled_pantry):
+                pantry_path = _bundled_pantry
+            else:
+                raise FileNotFoundError(
+                    f'[was-node-suite-comfyui] 离线模式缺少 NSP 词库文件：{pantry_path}（已禁用外网下载）'
+                )
 
         # Load local pantry
         with open(pantry_path, 'r') as f:
