@@ -1,7 +1,7 @@
 [project]
 name = "was-node-suite-comfyui-offline"
 description = "Offline-ready, memory-guarded repackaging of was-node-suite-comfyui with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
-version = "3.0.2"
+version = "3.0.3"
 license = { file = "LICENSE" }
 dependencies = []
 
