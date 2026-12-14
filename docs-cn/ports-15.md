@@ -1,4 +1,4 @@
-# was-node-suite-comfyui · 接线图册
+# WAS Node Suite · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-14.md)　·　[下一页](ports-16.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `Diffusers Model Loader`　·　菜单 `WAS Suite/Loaders/Advanced`
 
-```mermaid
-flowchart LR
-    N["Diffusers Model Loader"]
-    A["model_path · COMBO"] -->|必填| N
-    N -->|输出| Z["MODEL<br/>CLIP<br/>VAE<br/>NAME_STRING · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Diffusers Model Loader · 接线图](art/node-141.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -45,15 +37,7 @@ flowchart LR
 
 工作流标识 `Boolean To Text`　·　菜单 `WAS Suite/Logic`
 
-```mermaid
-flowchart LR
-    N["Boolean To Text"]
-    A["boolean · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Boolean To Text · 接线图](art/node-142.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -66,15 +50,7 @@ flowchart LR
 
 工作流标识 `CLIP Input Switch`　·　菜单 `WAS Suite/Logic`
 
-```mermaid
-flowchart LR
-    N["CLIP Input Switch"]
-    A["clip_a · CLIP<br/>clip_b · CLIP<br/>boolean · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["CLIP"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![CLIP Input Switch · 接线图](art/node-143.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -89,15 +65,7 @@ flowchart LR
 
 工作流标识 `CLIP Vision Input Switch`　·　菜单 `WAS Suite/Logic`
 
-```mermaid
-flowchart LR
-    N["CLIP Vision Input Switch"]
-    A["clip_vision_a · CLIP_VISION<br/>clip_vision_b · CLIP_VISION<br/>boolean · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["CLIP_VISION"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![CLIP Vision Input Switch · 接线图](art/node-144.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -112,15 +80,7 @@ flowchart LR
 
 工作流标识 `Conditioning Input Switch`　·　菜单 `WAS Suite/Logic`
 
-```mermaid
-flowchart LR
-    N["Conditioning Input Switch"]
-    A["conditioning_a · CONDITIONING<br/>conditioning_b · CONDITIONING<br/>boolean · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Conditioning Input Switch · 接线图](art/node-145.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -135,15 +95,7 @@ flowchart LR
 
 工作流标识 `Control Net Model Input Switch`　·　菜单 `WAS Suite/Logic`
 
-```mermaid
-flowchart LR
-    N["Control Net Model Input Switch"]
-    A["control_net_a · CONTROL_NET<br/>control_net_b · CONTROL_NET<br/>boolean · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["CONTROL_NET"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Control Net Model Input Switch · 接线图](art/node-146.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -158,15 +110,7 @@ flowchart LR
 
 工作流标识 `Image Aspect Ratio`　·　菜单 `WAS Suite/Logic`
 
-```mermaid
-flowchart LR
-    N["Image Aspect Ratio"]
-    B["image · IMAGE<br/>width · NUMBER<br/>height · NUMBER"] -->|可选| N
-    N -->|输出| Z["aspect_number · NUMBER<br/>aspect_float · FLOAT<br/>is_landscape_bool · NUMBER<br/>aspect_ratio_common · STRING<br/>另有 1 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Aspect Ratio · 接线图](art/node-147.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -185,15 +129,7 @@ flowchart LR
 
 工作流标识 `Image Input Switch`　·　菜单 `WAS Suite/Logic`
 
-```mermaid
-flowchart LR
-    N["Image Input Switch"]
-    A["image_a · IMAGE<br/>image_b · IMAGE<br/>boolean · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Input Switch · 接线图](art/node-148.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -208,15 +144,7 @@ flowchart LR
 
 工作流标识 `Latent Input Switch`　·　菜单 `WAS Suite/Logic`
 
-```mermaid
-flowchart LR
-    N["Latent Input Switch"]
-    A["latent_a · LATENT<br/>latent_b · LATENT<br/>boolean · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Latent Input Switch · 接线图](art/node-149.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -231,15 +159,7 @@ flowchart LR
 
 工作流标识 `Logic Boolean`　·　菜单 `WAS Suite/Logic`
 
-```mermaid
-flowchart LR
-    N["Logic Boolean"]
-    A["boolean · FLOAT"] -->|必填| N
-    N -->|输出| Z["BOOLEAN<br/>NUMBER<br/>INT<br/>FLOAT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Logic Boolean · 接线图](art/node-150.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

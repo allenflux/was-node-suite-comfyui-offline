@@ -1,4 +1,4 @@
-# was-node-suite-comfyui · 接线图册
+# WAS Node Suite · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-10.md)　·　[下一页](ports-12.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `Create Grid Image`　·　菜单 `WAS Suite/Image/Process`
 
-```mermaid
-flowchart LR
-    N["Create Grid Image"]
-    A["images_path · STRING<br/>pattern_glob · STRING<br/>include_subfolders · COMBO<br/>border_width · INT<br/>另有 5 项"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Create Grid Image · 接线图](art/node-101.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -50,15 +42,7 @@ flowchart LR
 
 工作流标识 `Create Grid Image from Batch`　·　菜单 `WAS Suite/Image/Process`
 
-```mermaid
-flowchart LR
-    N["Create Grid Image from Batch"]
-    A["images · IMAGE<br/>border_width · INT<br/>number_of_columns · INT<br/>max_cell_size · INT<br/>另有 3 项"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Create Grid Image from Batch · 接线图](art/node-102.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -77,15 +61,7 @@ flowchart LR
 
 工作流标识 `Image Crop Face`　·　菜单 `WAS Suite/Image/Process`
 
-```mermaid
-flowchart LR
-    N["Image Crop Face"]
-    A["image · IMAGE<br/>crop_padding_factor · FLOAT<br/>cascade_xml · COMBO"] -->|必填| N
-    N -->|输出| Z["IMAGE<br/>CROP_DATA"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Crop Face · 接线图](art/node-103.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -101,15 +77,7 @@ flowchart LR
 
 工作流标识 `Image Crop Location`　·　菜单 `WAS Suite/Image/Process`
 
-```mermaid
-flowchart LR
-    N["Image Crop Location"]
-    A["image · IMAGE<br/>top · INT<br/>left · INT<br/>right · INT<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["IMAGE<br/>CROP_DATA"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Crop Location · 接线图](art/node-104.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -127,15 +95,7 @@ flowchart LR
 
 工作流标识 `Image Crop Square Location`　·　菜单 `WAS Suite/Image/Process`
 
-```mermaid
-flowchart LR
-    N["Image Crop Square Location"]
-    A["image · IMAGE<br/>x · INT<br/>y · INT<br/>size · INT"] -->|必填| N
-    N -->|输出| Z["IMAGE<br/>CROP_DATA"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Crop Square Location · 接线图](art/node-105.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -152,15 +112,7 @@ flowchart LR
 
 工作流标识 `Image Mix RGB Channels`　·　菜单 `WAS Suite/Image/Process`
 
-```mermaid
-flowchart LR
-    N["Image Mix RGB Channels"]
-    A["red_channel · IMAGE<br/>green_channel · IMAGE<br/>blue_channel · IMAGE"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Mix RGB Channels · 接线图](art/node-106.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -175,15 +127,7 @@ flowchart LR
 
 工作流标识 `Image Paste Crop`　·　菜单 `WAS Suite/Image/Process`
 
-```mermaid
-flowchart LR
-    N["Image Paste Crop"]
-    A["image · IMAGE<br/>crop_image · IMAGE<br/>crop_data · CROP_DATA<br/>crop_blending · FLOAT<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["IMAGE<br/>MASK · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Paste Crop · 接线图](art/node-107.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -201,15 +145,7 @@ flowchart LR
 
 工作流标识 `Image Paste Crop by Location`　·　菜单 `WAS Suite/Image/Process`
 
-```mermaid
-flowchart LR
-    N["Image Paste Crop by Location"]
-    A["image · IMAGE<br/>crop_image · IMAGE<br/>top · INT<br/>left · INT<br/>另有 4 项"] -->|必填| N
-    N -->|输出| Z["IMAGE<br/>MASK · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Paste Crop by Location · 接线图](art/node-108.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -230,15 +166,7 @@ flowchart LR
 
 工作流标识 `Image Paste Face`　·　菜单 `WAS Suite/Image/Process`
 
-```mermaid
-flowchart LR
-    N["Image Paste Face"]
-    A["image · IMAGE<br/>crop_image · IMAGE<br/>crop_data · CROP_DATA<br/>crop_blending · FLOAT<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["IMAGE<br/>MASK_IMAGE · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Paste Face · 接线图](art/node-109.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -256,17 +184,7 @@ flowchart LR
 
 工作流标识 `Image Pixelate`　·　菜单 `WAS Suite/Image/Process`
 
-```mermaid
-flowchart LR
-    N["Image Pixelate"]
-    A["images · IMAGE<br/>pixelation_size · FLOAT<br/>num_colors · FLOAT<br/>init_mode · COMBO<br/>另有 3 项"] -->|必填| N
-    B["color_palettes · LIST<br/>color_palette_mode · COMBO<br/>reverse_palette · COMBO"] -->|可选| N
-    N -->|输出| Z["images · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Pixelate · 接线图](art/node-110.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

@@ -1,4 +1,4 @@
-# was-node-suite-comfyui · 接线图册
+# WAS Node Suite · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-16.md)　·　[下一页](ports-18.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `Text Input Switch`　·　菜单 `WAS Suite/Logic`
 
-```mermaid
-flowchart LR
-    N["Text Input Switch"]
-    A["text_a · STRING<br/>text_b · STRING<br/>boolean · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Text Input Switch · 接线图](art/node-161.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -44,15 +36,7 @@ flowchart LR
 
 工作流标识 `Upscale Model Switch`　·　菜单 `WAS Suite/Logic`
 
-```mermaid
-flowchart LR
-    N["Upscale Model Switch"]
-    A["upscale_model_a · UPSCALE_MODEL<br/>upscale_model_b · UPSCALE_MODEL<br/>boolean · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["UPSCALE_MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Upscale Model Switch · 接线图](art/node-162.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -67,15 +51,7 @@ flowchart LR
 
 工作流标识 `VAE Input Switch`　·　菜单 `WAS Suite/Logic`
 
-```mermaid
-flowchart LR
-    N["VAE Input Switch"]
-    A["vae_a · VAE<br/>vae_b · VAE<br/>boolean · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["VAE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![VAE Input Switch · 接线图](art/node-163.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -90,17 +66,7 @@ flowchart LR
 
 工作流标识 `Constant Number`　·　菜单 `WAS Suite/Number`
 
-```mermaid
-flowchart LR
-    N["Constant Number"]
-    A["number_type · COMBO<br/>number · FLOAT"] -->|必填| N
-    B["number_as_text · STRING"] -->|可选| N
-    N -->|输出| Z["NUMBER<br/>FLOAT<br/>INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Constant Number · 接线图](art/node-164.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -117,17 +83,7 @@ flowchart LR
 
 工作流标识 `Number Counter`　·　菜单 `WAS Suite/Number`
 
-```mermaid
-flowchart LR
-    N["Number Counter"]
-    A["number_type · COMBO<br/>mode · COMBO<br/>start · FLOAT<br/>stop · FLOAT<br/>另有 1 项"] -->|必填| N
-    B["reset_bool · NUMBER"] -->|可选| N
-    N -->|输出| Z["number · NUMBER<br/>float · FLOAT<br/>int · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Number Counter · 接线图](art/node-165.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -147,13 +103,7 @@ flowchart LR
 
 工作流标识 `Number PI`　·　菜单 `WAS Suite/Number`
 
-```mermaid
-flowchart LR
-    N["Number PI"]
-    N -->|输出| Z["NUMBER<br/>FLOAT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Number PI · 接线图](art/node-166.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -166,15 +116,7 @@ flowchart LR
 
 工作流标识 `Random Number`　·　菜单 `WAS Suite/Number`
 
-```mermaid
-flowchart LR
-    N["Random Number"]
-    A["number_type · COMBO<br/>minimum · FLOAT<br/>maximum · FLOAT<br/>seed · INT"] -->|必填| N
-    N -->|输出| Z["NUMBER<br/>FLOAT<br/>INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Random Number · 接线图](art/node-167.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -192,15 +134,7 @@ flowchart LR
 
 工作流标识 `Seed`　·　菜单 `WAS Suite/Number`
 
-```mermaid
-flowchart LR
-    N["Seed"]
-    A["seed · INT"] -->|必填| N
-    N -->|输出| Z["seed · SEED<br/>number · NUMBER<br/>float · FLOAT<br/>int · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Seed · 接线图](art/node-168.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -216,15 +150,7 @@ flowchart LR
 
 工作流标识 `True Random.org Number Generator`　·　菜单 `WAS Suite/Number`
 
-```mermaid
-flowchart LR
-    N["True Random.org Number Generator"]
-    A["api_key · STRING<br/>minimum · FLOAT<br/>maximum · FLOAT<br/>mode · COMBO"] -->|必填| N
-    N -->|输出| Z["NUMBER<br/>FLOAT<br/>INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![True Random.org Number Generator · 接线图](art/node-169.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -242,15 +168,7 @@ flowchart LR
 
 工作流标识 `Number Multiple Of`　·　菜单 `WAS Suite/Number/Functions`
 
-```mermaid
-flowchart LR
-    N["Number Multiple Of"]
-    A["number · NUMBER<br/>multiple · INT"] -->|必填| N
-    N -->|输出| Z["NUMBER<br/>FLOAT<br/>INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Number Multiple Of · 接线图](art/node-170.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

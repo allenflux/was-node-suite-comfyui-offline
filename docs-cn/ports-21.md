@@ -1,4 +1,4 @@
-# was-node-suite-comfyui · 接线图册
+# WAS Node Suite · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-20.md)　·　[下一页](ports-22.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `Text Shuffle`　·　菜单 `WAS Suite/Text/Operations`
 
-```mermaid
-flowchart LR
-    N["Text Shuffle"]
-    A["text · STRING<br/>separator · STRING<br/>seed · INT"] -->|必填| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Text Shuffle · 接线图](art/node-201.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -44,15 +36,7 @@ flowchart LR
 
 工作流标识 `Text Sort`　·　菜单 `WAS Suite/Text/Operations`
 
-```mermaid
-flowchart LR
-    N["Text Sort"]
-    A["text · STRING<br/>separator · STRING"] -->|必填| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Text Sort · 接线图](art/node-202.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -66,17 +50,7 @@ flowchart LR
 
 工作流标识 `Text String Truncate`　·　菜单 `WAS Suite/Text/Operations`
 
-```mermaid
-flowchart LR
-    N["Text String Truncate"]
-    A["text · STRING<br/>truncate_by · COMBO<br/>truncate_from · COMBO<br/>truncate_to · INT"] -->|必填| N
-    B["text_b · STRING<br/>text_c · STRING<br/>text_d · STRING"] -->|可选| N
-    N -->|输出| Z["TEXT · STRING<br/>TEXT_B · STRING<br/>TEXT_C · STRING<br/>TEXT_D · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Text String Truncate · 接线图](art/node-203.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -98,15 +72,7 @@ flowchart LR
 
 工作流标识 `Text to Conditioning`　·　菜单 `WAS Suite/Text/Operations`
 
-```mermaid
-flowchart LR
-    N["Text to Conditioning"]
-    A["clip · CLIP<br/>text · STRING"] -->|必填| N
-    N -->|输出| Z["CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Text to Conditioning · 接线图](art/node-204.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -120,15 +86,7 @@ flowchart LR
 
 工作流标识 `Text to Number`　·　菜单 `WAS Suite/Text/Operations`
 
-```mermaid
-flowchart LR
-    N["Text to Number"]
-    A["text · STRING"] -->|必填| N
-    N -->|输出| Z["NUMBER"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Text to Number · 接线图](art/node-205.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -141,15 +99,7 @@ flowchart LR
 
 工作流标识 `Text to String`　·　菜单 `WAS Suite/Text/Operations`
 
-```mermaid
-flowchart LR
-    N["Text to String"]
-    A["text · STRING"] -->|必填| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Text to String · 接线图](art/node-206.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -162,15 +112,7 @@ flowchart LR
 
 工作流标识 `Text Parse A1111 Embeddings`　·　菜单 `WAS Suite/Text/Parse`
 
-```mermaid
-flowchart LR
-    N["Text Parse A1111 Embeddings"]
-    A["text · STRING"] -->|必填| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Text Parse A1111 Embeddings · 接线图](art/node-207.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -183,15 +125,7 @@ flowchart LR
 
 工作流标识 `Text Parse Noodle Soup Prompts`　·　菜单 `WAS Suite/Text/Parse`
 
-```mermaid
-flowchart LR
-    N["Text Parse Noodle Soup Prompts"]
-    A["mode · COMBO<br/>noodle_key · STRING<br/>seed · INT<br/>text · STRING"] -->|必填| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Text Parse Noodle Soup Prompts · 接线图](art/node-208.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -209,15 +143,7 @@ flowchart LR
 
 工作流标识 `Text Compare`　·　菜单 `WAS Suite/Text/Search`
 
-```mermaid
-flowchart LR
-    N["Text Compare"]
-    A["text_a · STRING<br/>text_b · STRING<br/>mode · COMBO<br/>tolerance · FLOAT"] -->|必填| N
-    N -->|输出| Z["TEXT_A_PASS · STRING<br/>TEXT_B_PASS · STRING<br/>BOOLEAN<br/>SCORE_NUMBER · NUMBER<br/>另有 1 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Text Compare · 接线图](art/node-209.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -237,15 +163,7 @@ flowchart LR
 
 工作流标识 `Text Find`　·　菜单 `WAS Suite/Text/Search`
 
-```mermaid
-flowchart LR
-    N["Text Find"]
-    A["text · STRING<br/>substring · STRING<br/>pattern · STRING"] -->|必填| N
-    N -->|输出| Z["found · BOOLEAN"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Text Find · 接线图](art/node-210.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

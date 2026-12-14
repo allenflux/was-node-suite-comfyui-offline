@@ -1,4 +1,4 @@
-# was-node-suite-comfyui · 接线图册
+# WAS Node Suite · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[下一页](ports-02.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `Create Morph Image`　·　菜单 `WAS Suite/Animation`
 
-```mermaid
-flowchart LR
-    N["Create Morph Image"]
-    A["image_a · IMAGE<br/>image_b · IMAGE<br/>transition_frames · INT<br/>still_image_delay_ms · FLOAT<br/>另有 6 项"] -->|必填| N
-    N -->|输出| Z["image_a_pass · IMAGE<br/>image_b_pass · IMAGE<br/>filepath_text · STRING<br/>filename_text · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Create Morph Image · 接线图](art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -54,15 +46,7 @@ flowchart LR
 
 工作流标识 `Create Morph Image from Path`　·　菜单 `WAS Suite/Animation`
 
-```mermaid
-flowchart LR
-    N["Create Morph Image from Path"]
-    A["transition_frames · INT<br/>still_image_delay_ms · FLOAT<br/>duration_ms · FLOAT<br/>loops · INT<br/>另有 6 项"] -->|必填| N
-    N -->|输出| Z["filepath_text · STRING<br/>filename_text · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Create Morph Image from Path · 接线图](art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -85,15 +69,7 @@ flowchart LR
 
 工作流标识 `Create Video from Path`　·　菜单 `WAS Suite/Animation`
 
-```mermaid
-flowchart LR
-    N["Create Video from Path"]
-    A["transition_frames · INT<br/>image_delay_sec · FLOAT<br/>fps · INT<br/>max_size · INT<br/>另有 4 项"] -->|必填| N
-    N -->|输出| Z["filepath_text · STRING<br/>filename_text · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Create Video from Path · 接线图](art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -114,15 +90,7 @@ flowchart LR
 
 工作流标识 `Video Dump Frames`　·　菜单 `WAS Suite/Animation`
 
-```mermaid
-flowchart LR
-    N["Video Dump Frames"]
-    A["video_path · STRING<br/>output_path · STRING<br/>prefix · STRING<br/>filenumber_digits · INT<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["output_path · STRING<br/>processed_count · NUMBER"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Video Dump Frames · 接线图](art/node-004.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -140,15 +108,7 @@ flowchart LR
 
 工作流标识 `Write to GIF`　·　菜单 `WAS Suite/Animation/Writer`
 
-```mermaid
-flowchart LR
-    N["Write to GIF"]
-    A["image · IMAGE<br/>transition_frames · INT<br/>image_delay_ms · FLOAT<br/>duration_ms · FLOAT<br/>另有 4 项"] -->|必填| N
-    N -->|输出| Z["image_pass · IMAGE<br/>filepath_text · STRING<br/>filename_text · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Write to GIF · 接线图](art/node-005.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -170,15 +130,7 @@ flowchart LR
 
 工作流标识 `Write to Video`　·　菜单 `WAS Suite/Animation/Writer`
 
-```mermaid
-flowchart LR
-    N["Write to Video"]
-    A["image · IMAGE<br/>transition_frames · INT<br/>image_delay_sec · FLOAT<br/>fps · INT<br/>另有 4 项"] -->|必填| N
-    N -->|输出| Z["IMAGE_PASS · IMAGE<br/>filepath_text · STRING<br/>filename_text · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Write to Video · 接线图](art/node-006.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -200,15 +152,7 @@ flowchart LR
 
 工作流标识 `CLIPTextEncode (NSP)`　·　菜单 `WAS Suite/Conditioning`
 
-```mermaid
-flowchart LR
-    N["CLIPTextEncode (NSP)"]
-    A["mode · COMBO<br/>noodle_key · STRING<br/>seed · INT<br/>text · STRING<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["conditioning · CONDITIONING<br/>parsed_text · STRING<br/>raw_text · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![CLIPTextEncode (NSP) · 接线图](art/node-007.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -229,15 +173,7 @@ flowchart LR
 
 工作流标识 `Debug Number to Console`　·　菜单 `WAS Suite/Debug`
 
-```mermaid
-flowchart LR
-    N["Debug Number to Console"]
-    A["number · NUMBER<br/>label · STRING"] -->|必填| N
-    N -->|输出| Z["NUMBER"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Debug Number to Console · 接线图](art/node-008.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -253,15 +189,7 @@ flowchart LR
 
 工作流标识 `Dictionary to Console`　·　菜单 `WAS Suite/Debug`
 
-```mermaid
-flowchart LR
-    N["Dictionary to Console"]
-    A["dictionary · DICT<br/>label · STRING"] -->|必填| N
-    N -->|输出| Z["DICT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Dictionary to Console · 接线图](art/node-009.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -277,15 +205,7 @@ flowchart LR
 
 工作流标识 `Export API`　·　菜单 `WAS Suite/Debug`
 
-```mermaid
-flowchart LR
-    N["Export API"]
-    A["save_prompt_api · COMBO<br/>output_path · STRING<br/>filename_prefix · STRING<br/>filename_delimiter · STRING<br/>另有 2 项"] -->|必填| N
-    N --> Z["执行终点"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Export API · 接线图](art/node-010.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

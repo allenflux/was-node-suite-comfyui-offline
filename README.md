@@ -1,25 +1,20 @@
-# was node suite comfyui
+<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="WAS Node Suite · 用关键词分割图中目标并沿遮罩裁剪"></h1>
+
+<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a>　<a href="https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/131-hsl-to-hex.json"><img src="docs-cn/art/example.svg" alt="示例工作流" width="144"></a></p>
 
 覆盖图像描述、文本处理、语义分割、局部裁剪和潜空间混合。可以先用 BLIP 提取画面描述，再用 CLIPSeg 定位对象，沿遮罩边界裁剪或合成图像。
 
-[节点索引](#catalog)　·　[示例工作流 ↗](https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/131-hsl-to-hex.json)　·　[打包说明](PACKAGING.md)　·　[许可协议](LICENSE)　·　[原版说明](#original)
-
 ## 使用示例
 
-```mermaid
-flowchart LR
-    A["载入图片并提取描述"] --> B["选取目标关键词"] --> C["按文本分割目标"] --> D["沿遮罩裁剪局部"]
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style C fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style D fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![载入图片并提取描述 → 选取目标关键词 → 按文本分割目标 → 沿遮罩裁剪局部](docs-cn/art/workflow.svg)
+
+<a name="install"></a>
 
 ## 安装与定位
 
 接口参考版本 **3.0.8**　·　**220** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
 
-在已配置对应 Registry 的 ComfyUI 环境中，使用以下命令安装指定版本。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
 
 ```bash
 comfy node install was-node-suite-comfyui-offline@3.0.8 --mode local --no-deps --exit-on-fail
@@ -31,7 +26,7 @@ comfy node install was-node-suite-comfyui-offline@3.0.8 --mode local --no-deps -
 
 ## 节点索引
 
-点击节点名查看接线图。蓝色表示必填项，橙色表示可选项，绿色表示输出。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
+点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
 
 | 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
 |:---|:---|---:|:---|
@@ -255,6 +250,10 @@ comfy node install was-node-suite-comfyui-offline@3.0.8 --mode local --no-deps -
 | [Hex to HSL](docs-cn/ports-22.md#node-218) | `Hex to HSL` | 1 / 1 | `INT` · `FLOAT` · `STRING` |
 | [HSL to Hex](docs-cn/ports-22.md#node-219) | `HSL to Hex` | 1 / 0 | `STRING` |
 | [CLIPSEG2](docs-cn/ports-22.md#node-220) | `CLIPSEG2` | 3 / 1 | `IMAGE` |
+
+## 参考资料
+
+[打包说明](PACKAGING.md)　 / 　[许可协议](LICENSE)　 / 　[原版说明](#original)
 
 <a name="original"></a>
 

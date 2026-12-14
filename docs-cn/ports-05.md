@@ -1,4 +1,4 @@
-# was-node-suite-comfyui · 接线图册
+# WAS Node Suite · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-04.md)　·　[下一页](ports-06.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `Bounded Image Blend with Mask`　·　菜单 `WAS Suite/Image/Bound`
 
-```mermaid
-flowchart LR
-    N["Bounded Image Blend with Mask"]
-    A["target · IMAGE<br/>target_mask · MASK<br/>target_bounds · IMAGE_BOUNDS<br/>source · IMAGE<br/>另有 2 项"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Bounded Image Blend with Mask · 接线图](art/node-041.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -47,15 +39,7 @@ flowchart LR
 
 工作流标识 `Bounded Image Crop`　·　菜单 `WAS Suite/Image/Bound`
 
-```mermaid
-flowchart LR
-    N["Bounded Image Crop"]
-    A["image · IMAGE<br/>image_bounds · IMAGE_BOUNDS"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Bounded Image Crop · 接线图](art/node-042.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -69,17 +53,7 @@ flowchart LR
 
 工作流标识 `Bounded Image Crop with Mask`　·　菜单 `WAS Suite/Image/Bound`
 
-```mermaid
-flowchart LR
-    N["Bounded Image Crop with Mask"]
-    A["image · IMAGE<br/>mask · MASK<br/>padding_left · INT<br/>padding_right · INT<br/>另有 2 项"] -->|必填| N
-    B["return_list · BOOLEAN"] -->|可选| N
-    N -->|输出| Z["IMAGE<br/>IMAGE_BOUNDS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Bounded Image Crop with Mask · 接线图](art/node-043.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -99,15 +73,7 @@ flowchart LR
 
 工作流标识 `Image Bounds`　·　菜单 `WAS Suite/Image/Bound`
 
-```mermaid
-flowchart LR
-    N["Image Bounds"]
-    A["image · IMAGE"] -->|必填| N
-    N -->|输出| Z["IMAGE_BOUNDS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Bounds · 接线图](art/node-044.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -120,15 +86,7 @@ flowchart LR
 
 工作流标识 `Inset Image Bounds`　·　菜单 `WAS Suite/Image/Bound`
 
-```mermaid
-flowchart LR
-    N["Inset Image Bounds"]
-    A["image_bounds · IMAGE_BOUNDS<br/>inset_left · INT<br/>inset_right · INT<br/>inset_top · INT<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["IMAGE_BOUNDS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Inset Image Bounds · 接线图](art/node-045.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -145,15 +103,7 @@ flowchart LR
 
 工作流标识 `Image Bloom Filter`　·　菜单 `WAS Suite/Image/Filter`
 
-```mermaid
-flowchart LR
-    N["Image Bloom Filter"]
-    A["image · IMAGE<br/>radius · FLOAT<br/>intensity · FLOAT"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Bloom Filter · 接线图](art/node-046.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -168,15 +118,7 @@ flowchart LR
 
 工作流标识 `Image Canny Filter`　·　菜单 `WAS Suite/Image/Filter`
 
-```mermaid
-flowchart LR
-    N["Image Canny Filter"]
-    A["images · IMAGE<br/>enable_threshold · COMBO<br/>threshold_low · FLOAT<br/>threshold_high · FLOAT"] -->|必填| N
-    N -->|输出| Z["images · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Canny Filter · 接线图](art/node-047.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -192,15 +134,7 @@ flowchart LR
 
 工作流标识 `Image Chromatic Aberration`　·　菜单 `WAS Suite/Image/Filter`
 
-```mermaid
-flowchart LR
-    N["Image Chromatic Aberration"]
-    A["image · IMAGE<br/>red_offset · INT<br/>green_offset · INT<br/>blue_offset · INT<br/>另有 2 项"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Chromatic Aberration · 接线图](art/node-048.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -218,15 +152,7 @@ flowchart LR
 
 工作流标识 `Image Dragan Photography Filter`　·　菜单 `WAS Suite/Image/Filter`
 
-```mermaid
-flowchart LR
-    N["Image Dragan Photography Filter"]
-    A["image · IMAGE<br/>saturation · FLOAT<br/>contrast · FLOAT<br/>brightness · FLOAT<br/>另有 5 项"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Dragan Photography Filter · 接线图](art/node-049.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -247,15 +173,7 @@ flowchart LR
 
 工作流标识 `Image Edge Detection Filter`　·　菜单 `WAS Suite/Image/Filter`
 
-```mermaid
-flowchart LR
-    N["Image Edge Detection Filter"]
-    A["image · IMAGE<br/>mode · COMBO"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Edge Detection Filter · 接线图](art/node-050.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

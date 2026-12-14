@@ -1,4 +1,4 @@
-# was-node-suite-comfyui · 接线图册
+# WAS Node Suite · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-08.md)　·　[下一页](ports-10.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `Mask Dominant Region`　·　菜单 `WAS Suite/Image/Masking`
 
-```mermaid
-flowchart LR
-    N["Mask Dominant Region"]
-    A["masks · MASK<br/>threshold · INT"] -->|必填| N
-    N -->|输出| Z["MASKS · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Mask Dominant Region · 接线图](art/node-081.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -43,15 +35,7 @@ flowchart LR
 
 工作流标识 `Mask Erode Region`　·　菜单 `WAS Suite/Image/Masking`
 
-```mermaid
-flowchart LR
-    N["Mask Erode Region"]
-    A["masks · MASK<br/>iterations · INT"] -->|必填| N
-    N -->|输出| Z["MASKS · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Mask Erode Region · 接线图](art/node-082.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -65,15 +49,7 @@ flowchart LR
 
 工作流标识 `Mask Fill Holes`　·　菜单 `WAS Suite/Image/Masking`
 
-```mermaid
-flowchart LR
-    N["Mask Fill Holes"]
-    A["masks · MASK"] -->|必填| N
-    N -->|输出| Z["MASKS · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Mask Fill Holes · 接线图](art/node-083.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -86,15 +62,7 @@ flowchart LR
 
 工作流标识 `Mask Floor Region`　·　菜单 `WAS Suite/Image/Masking`
 
-```mermaid
-flowchart LR
-    N["Mask Floor Region"]
-    A["masks · MASK"] -->|必填| N
-    N -->|输出| Z["MASKS · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Mask Floor Region · 接线图](art/node-084.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -107,15 +75,7 @@ flowchart LR
 
 工作流标识 `Mask Gaussian Region`　·　菜单 `WAS Suite/Image/Masking`
 
-```mermaid
-flowchart LR
-    N["Mask Gaussian Region"]
-    A["masks · MASK<br/>radius · FLOAT"] -->|必填| N
-    N -->|输出| Z["MASKS · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Mask Gaussian Region · 接线图](art/node-085.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -129,15 +89,7 @@ flowchart LR
 
 工作流标识 `Mask Invert`　·　菜单 `WAS Suite/Image/Masking`
 
-```mermaid
-flowchart LR
-    N["Mask Invert"]
-    A["masks · MASK"] -->|必填| N
-    N -->|输出| Z["MASKS · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Mask Invert · 接线图](art/node-086.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -150,15 +102,7 @@ flowchart LR
 
 工作流标识 `Mask Minority Region`　·　菜单 `WAS Suite/Image/Masking`
 
-```mermaid
-flowchart LR
-    N["Mask Minority Region"]
-    A["masks · MASK<br/>threshold · INT"] -->|必填| N
-    N -->|输出| Z["MASKS · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Mask Minority Region · 接线图](art/node-087.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -172,15 +116,7 @@ flowchart LR
 
 工作流标识 `Mask Paste Region`　·　菜单 `WAS Suite/Image/Masking`
 
-```mermaid
-flowchart LR
-    N["Mask Paste Region"]
-    A["mask · MASK<br/>crop_mask · MASK<br/>crop_data · CROP_DATA<br/>crop_blending · FLOAT<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["RESULT_MASK · MASK<br/>CROP_MASK · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Mask Paste Region · 接线图](art/node-088.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -198,15 +134,7 @@ flowchart LR
 
 工作流标识 `Mask Rect Area`　·　菜单 `WAS Suite/Image/Masking`
 
-```mermaid
-flowchart LR
-    N["Mask Rect Area"]
-    A["x · INT<br/>y · INT<br/>width · INT<br/>height · INT<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["MASKS · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Mask Rect Area · 接线图](art/node-089.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -223,15 +151,7 @@ flowchart LR
 
 工作流标识 `Mask Rect Area (Advanced)`　·　菜单 `WAS Suite/Image/Masking`
 
-```mermaid
-flowchart LR
-    N["Mask Rect Area (Advanced)"]
-    A["x · INT<br/>y · INT<br/>width · INT<br/>height · INT<br/>另有 3 项"] -->|必填| N
-    N -->|输出| Z["MASKS · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Mask Rect Area (Advanced) · 接线图](art/node-090.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

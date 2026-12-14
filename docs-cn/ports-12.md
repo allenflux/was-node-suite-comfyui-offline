@@ -1,4 +1,4 @@
-# was-node-suite-comfyui · 接线图册
+# WAS Node Suite · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-11.md)　·　[下一页](ports-13.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `Image Remove Background (Alpha)`　·　菜单 `WAS Suite/Image/Process`
 
-```mermaid
-flowchart LR
-    N["Image Remove Background (Alpha)"]
-    A["images · IMAGE<br/>mode · COMBO<br/>threshold · INT<br/>threshold_tolerance · INT"] -->|必填| N
-    N -->|输出| Z["images · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Remove Background (Alpha) · 接线图](art/node-111.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -45,15 +37,7 @@ flowchart LR
 
 工作流标识 `Image Remove Color`　·　菜单 `WAS Suite/Image/Process`
 
-```mermaid
-flowchart LR
-    N["Image Remove Color"]
-    A["image · IMAGE<br/>target_red · INT<br/>target_green · INT<br/>target_blue · INT<br/>另有 4 项"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Remove Color · 接线图](art/node-112.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -73,15 +57,7 @@ flowchart LR
 
 工作流标识 `Image Seamless Texture`　·　菜单 `WAS Suite/Image/Process`
 
-```mermaid
-flowchart LR
-    N["Image Seamless Texture"]
-    A["images · IMAGE<br/>blending · FLOAT<br/>tiled · COMBO<br/>tiles · INT"] -->|必填| N
-    N -->|输出| Z["images · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Seamless Texture · 接线图](art/node-113.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -97,15 +73,7 @@ flowchart LR
 
 工作流标识 `Image Select Channel`　·　菜单 `WAS Suite/Image/Process`
 
-```mermaid
-flowchart LR
-    N["Image Select Channel"]
-    A["image · IMAGE<br/>channel · COMBO"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Select Channel · 接线图](art/node-114.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -119,15 +87,7 @@ flowchart LR
 
 工作流标识 `Image Select Color`　·　菜单 `WAS Suite/Image/Process`
 
-```mermaid
-flowchart LR
-    N["Image Select Color"]
-    A["image · IMAGE<br/>red · INT<br/>green · INT<br/>blue · INT<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Select Color · 接线图](art/node-115.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -144,15 +104,7 @@ flowchart LR
 
 工作流标识 `Image Threshold`　·　菜单 `WAS Suite/Image/Process`
 
-```mermaid
-flowchart LR
-    N["Image Threshold"]
-    A["image · IMAGE<br/>threshold · FLOAT"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Threshold · 接线图](art/node-116.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -166,15 +118,7 @@ flowchart LR
 
 工作流标识 `Image Tiled`　·　菜单 `WAS Suite/Image/Process`
 
-```mermaid
-flowchart LR
-    N["Image Tiled"]
-    A["image · IMAGE<br/>num_tiles · INT"] -->|必填| N
-    N -->|输出| Z["IMAGES · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Tiled · 接线图](art/node-117.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -188,15 +132,7 @@ flowchart LR
 
 工作流标识 `Image Displacement Warp`　·　菜单 `WAS Suite/Image/Transform`
 
-```mermaid
-flowchart LR
-    N["Image Displacement Warp"]
-    A["images · IMAGE<br/>displacement_maps · IMAGE<br/>amplitude · FLOAT"] -->|必填| N
-    N -->|输出| Z["images · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Displacement Warp · 接线图](art/node-118.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -211,15 +147,7 @@ flowchart LR
 
 工作流标识 `Image Flip`　·　菜单 `WAS Suite/Image/Transform`
 
-```mermaid
-flowchart LR
-    N["Image Flip"]
-    A["images · IMAGE<br/>mode · COMBO"] -->|必填| N
-    N -->|输出| Z["images · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Flip · 接线图](art/node-119.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -233,15 +161,7 @@ flowchart LR
 
 工作流标识 `Image Padding`　·　菜单 `WAS Suite/Image/Transform`
 
-```mermaid
-flowchart LR
-    N["Image Padding"]
-    A["image · IMAGE<br/>feathering · INT<br/>feather_second_pass · COMBO<br/>left_padding · INT<br/>另有 3 项"] -->|必填| N
-    N -->|输出| Z["IMAGE<br/>MASK · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Padding · 接线图](art/node-120.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

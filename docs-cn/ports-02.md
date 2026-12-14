@@ -1,4 +1,4 @@
-# was-node-suite-comfyui · 接线图册
+# WAS Node Suite · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-01.md)　·　[下一页](ports-03.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `Image Bounds to Console`　·　菜单 `WAS Suite/Debug`
 
-```mermaid
-flowchart LR
-    N["Image Bounds to Console"]
-    A["image_bounds · IMAGE_BOUNDS<br/>label · STRING"] -->|必填| N
-    N -->|输出| Z["IMAGE_BOUNDS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Bounds to Console · 接线图](art/node-011.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -45,15 +37,7 @@ flowchart LR
 
 工作流标识 `Samples Passthrough (Stat System)`　·　菜单 `WAS Suite/Debug`
 
-```mermaid
-flowchart LR
-    N["Samples Passthrough (Stat System)"]
-    A["samples · LATENT"] -->|必填| N
-    N -->|输出| Z["samples · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Samples Passthrough (Stat System) · 接线图](art/node-012.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -66,15 +50,7 @@ flowchart LR
 
 工作流标识 `Text to Console`　·　菜单 `WAS Suite/Debug`
 
-```mermaid
-flowchart LR
-    N["Text to Console"]
-    A["text · STRING<br/>label · STRING"] -->|必填| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Text to Console · 接线图](art/node-013.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -90,15 +66,7 @@ flowchart LR
 
 工作流标识 `Image History Loader`　·　菜单 `WAS Suite/History`
 
-```mermaid
-flowchart LR
-    N["Image History Loader"]
-    A["image · COMBO"] -->|必填| N
-    N -->|输出| Z["image · IMAGE<br/>filename_text · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image History Loader · 接线图](art/node-014.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -112,15 +80,7 @@ flowchart LR
 
 工作流标识 `Text File History Loader`　·　菜单 `WAS Suite/History`
 
-```mermaid
-flowchart LR
-    N["Text File History Loader"]
-    A["file · COMBO<br/>dictionary_name · STRING"] -->|必填| N
-    N -->|输出| Z["STRING<br/>DICT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Text File History Loader · 接线图](art/node-015.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -135,17 +95,7 @@ flowchart LR
 
 工作流标识 `Cache Node`　·　菜单 `WAS Suite/IO`
 
-```mermaid
-flowchart LR
-    N["Cache Node"]
-    A["latent_suffix · STRING<br/>image_suffix · STRING<br/>conditioning_suffix · STRING"] -->|必填| N
-    B["output_path · STRING<br/>latent · LATENT<br/>image · IMAGE<br/>conditioning · CONDITIONING"] -->|可选| N
-    N -->|输出| Z["latent_filename · STRING<br/>image_filename · STRING<br/>conditioning_filename · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Cache Node · 接线图](art/node-016.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -168,17 +118,7 @@ flowchart LR
 
 工作流标识 `Image Load`　·　菜单 `WAS Suite/IO`
 
-```mermaid
-flowchart LR
-    N["Image Load"]
-    A["image_path · STRING<br/>RGBA · COMBO"] -->|必填| N
-    B["filename_text_extension · COMBO"] -->|可选| N
-    N -->|输出| Z["image · IMAGE<br/>mask · MASK<br/>filename_text · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Load · 接线图](art/node-017.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -195,15 +135,7 @@ flowchart LR
 
 工作流标识 `Image Save`　·　菜单 `WAS Suite/IO`
 
-```mermaid
-flowchart LR
-    N["Image Save"]
-    A["images · IMAGE<br/>output_path · STRING<br/>filename_prefix · STRING<br/>filename_delimiter · STRING<br/>另有 12 项"] -->|必填| N
-    N -->|输出| Z["images · IMAGE<br/>files · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Save · 接线图](art/node-018.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -234,17 +166,7 @@ flowchart LR
 
 工作流标识 `Image Send HTTP`　·　菜单 `WAS Suite/IO`
 
-```mermaid
-flowchart LR
-    N["Image Send HTTP"]
-    A["images · IMAGE<br/>url · STRING<br/>method_type · COMBO<br/>request_field_name · STRING"] -->|必填| N
-    B["additional_request_headers · DICT"] -->|可选| N
-    N -->|输出| Z["status_code · INT<br/>result_text · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Send HTTP · 接线图](art/node-019.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -264,15 +186,7 @@ flowchart LR
 
 工作流标识 `Load Cache`　·　菜单 `WAS Suite/IO`
 
-```mermaid
-flowchart LR
-    N["Load Cache"]
-    A["latent_path · STRING<br/>image_path · STRING<br/>conditioning_path · STRING"] -->|必填| N
-    N -->|输出| Z["LATENT<br/>IMAGE<br/>CONDITIONING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Load Cache · 接线图](art/node-020.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

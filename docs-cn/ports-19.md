@@ -1,4 +1,4 @@
-# was-node-suite-comfyui · 接线图册
+# WAS Node Suite · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-18.md)　·　[下一页](ports-20.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `Prompt Multiple Styles Selector`　·　菜单 `WAS Suite/Text`
 
-```mermaid
-flowchart LR
-    N["Prompt Multiple Styles Selector"]
-    A["style1 · COMBO<br/>style2 · COMBO<br/>style3 · COMBO<br/>style4 · COMBO"] -->|必填| N
-    N -->|输出| Z["positive_string · STRING<br/>negative_string · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Prompt Multiple Styles Selector · 接线图](art/node-181.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -46,15 +38,7 @@ flowchart LR
 
 工作流标识 `Prompt Styles Selector`　·　菜单 `WAS Suite/Text`
 
-```mermaid
-flowchart LR
-    N["Prompt Styles Selector"]
-    A["style · COMBO"] -->|必填| N
-    N -->|输出| Z["positive_string · STRING<br/>negative_string · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Prompt Styles Selector · 接线图](art/node-182.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -68,17 +52,7 @@ flowchart LR
 
 工作流标识 `Text Concatenate`　·　菜单 `WAS Suite/Text`
 
-```mermaid
-flowchart LR
-    N["Text Concatenate"]
-    A["delimiter · STRING<br/>clean_whitespace · COMBO"] -->|必填| N
-    B["text_a · STRING<br/>text_b · STRING<br/>text_c · STRING<br/>text_d · STRING"] -->|可选| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Text Concatenate · 接线图](art/node-183.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -96,15 +70,7 @@ flowchart LR
 
 工作流标识 `Text Dictionary Convert`　·　菜单 `WAS Suite/Text`
 
-```mermaid
-flowchart LR
-    N["Text Dictionary Convert"]
-    A["dictionary_text · STRING"] -->|必填| N
-    N -->|输出| Z["DICT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Text Dictionary Convert · 接线图](art/node-184.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -117,17 +83,7 @@ flowchart LR
 
 工作流标识 `Text Dictionary Get`　·　菜单 `WAS Suite/Text`
 
-```mermaid
-flowchart LR
-    N["Text Dictionary Get"]
-    A["dictionary · DICT<br/>key · STRING"] -->|必填| N
-    B["default_value · STRING"] -->|可选| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Text Dictionary Get · 接线图](art/node-185.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -142,15 +98,7 @@ flowchart LR
 
 工作流标识 `Text Dictionary Keys`　·　菜单 `WAS Suite/Text`
 
-```mermaid
-flowchart LR
-    N["Text Dictionary Keys"]
-    A["dictionary · DICT"] -->|必填| N
-    N -->|输出| Z["LIST"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Text Dictionary Keys · 接线图](art/node-186.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -163,17 +111,7 @@ flowchart LR
 
 工作流标识 `Text Dictionary New`　·　菜单 `WAS Suite/Text`
 
-```mermaid
-flowchart LR
-    N["Text Dictionary New"]
-    A["key_1 · STRING<br/>value_1 · STRING"] -->|必填| N
-    B["key_2 · STRING<br/>value_2 · STRING<br/>key_3 · STRING<br/>value_3 · STRING<br/>另有 4 项"] -->|可选| N
-    N -->|输出| Z["DICT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Text Dictionary New · 接线图](art/node-187.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -195,15 +133,7 @@ flowchart LR
 
 工作流标识 `Text Dictionary To Text`　·　菜单 `WAS Suite/Text`
 
-```mermaid
-flowchart LR
-    N["Text Dictionary To Text"]
-    A["dictionary · DICT"] -->|必填| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Text Dictionary To Text · 接线图](art/node-188.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -216,17 +146,7 @@ flowchart LR
 
 工作流标识 `Text Dictionary Update`　·　菜单 `WAS Suite/Text`
 
-```mermaid
-flowchart LR
-    N["Text Dictionary Update"]
-    A["dictionary_a · DICT<br/>dictionary_b · DICT"] -->|必填| N
-    B["dictionary_c · DICT<br/>dictionary_d · DICT"] -->|可选| N
-    N -->|输出| Z["DICT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Text Dictionary Update · 接线图](art/node-189.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -242,15 +162,7 @@ flowchart LR
 
 工作流标识 `Text List`　·　菜单 `WAS Suite/Text`
 
-```mermaid
-flowchart LR
-    N["Text List"]
-    B["text_a · STRING<br/>text_b · STRING<br/>text_c · STRING<br/>text_d · STRING<br/>另有 3 项"] -->|可选| N
-    N -->|输出| Z["LIST"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Text List · 接线图](art/node-190.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

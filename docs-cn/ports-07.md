@@ -1,4 +1,4 @@
-# was-node-suite-comfyui · 接线图册
+# WAS Node Suite · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-06.md)　·　[下一页](ports-08.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `Image SSDO (Direct Occlusion)`　·　菜单 `WAS Suite/Image/Filter`
 
-```mermaid
-flowchart LR
-    N["Image SSDO (Direct Occlusion)"]
-    A["images · IMAGE<br/>depth_images · IMAGE<br/>strength · FLOAT<br/>radius · FLOAT<br/>另有 2 项"] -->|必填| N
-    N -->|输出| Z["composited_images · IMAGE<br/>ssdo_images · IMAGE<br/>ssdo_image_masks · IMAGE<br/>light_source_image_masks · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image SSDO (Direct Occlusion) · 接线图](art/node-061.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -50,15 +42,7 @@ flowchart LR
 
 工作流标识 `Image Style Filter`　·　菜单 `WAS Suite/Image/Filter`
 
-```mermaid
-flowchart LR
-    N["Image Style Filter"]
-    A["image · IMAGE<br/>style · COMBO"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Style Filter · 接线图](art/node-062.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -72,15 +56,7 @@ flowchart LR
 
 工作流标识 `Image Generate Gradient`　·　菜单 `WAS Suite/Image/Generate`
 
-```mermaid
-flowchart LR
-    N["Image Generate Gradient"]
-    A["width · INT<br/>height · INT<br/>direction · COMBO<br/>tolerance · INT<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Generate Gradient · 接线图](art/node-063.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -97,15 +73,7 @@ flowchart LR
 
 工作流标识 `Image Perlin Noise`　·　菜单 `WAS Suite/Image/Generate/Noise`
 
-```mermaid
-flowchart LR
-    N["Image Perlin Noise"]
-    A["width · INT<br/>height · INT<br/>scale · INT<br/>octaves · INT<br/>另有 2 项"] -->|必填| N
-    N -->|输出| Z["image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Perlin Noise · 接线图](art/node-064.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -123,15 +91,7 @@ flowchart LR
 
 工作流标识 `Image Perlin Power Fractal`　·　菜单 `WAS Suite/Image/Generate/Noise`
 
-```mermaid
-flowchart LR
-    N["Image Perlin Power Fractal"]
-    A["width · INT<br/>height · INT<br/>scale · INT<br/>octaves · INT<br/>另有 4 项"] -->|必填| N
-    N -->|输出| Z["image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Perlin Power Fractal · 接线图](art/node-065.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -151,15 +111,7 @@ flowchart LR
 
 工作流标识 `Image Power Noise`　·　菜单 `WAS Suite/Image/Generate/Noise`
 
-```mermaid
-flowchart LR
-    N["Image Power Noise"]
-    A["width · INT<br/>height · INT<br/>frequency · FLOAT<br/>attenuation · FLOAT<br/>另有 2 项"] -->|必填| N
-    N -->|输出| Z["image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Power Noise · 接线图](art/node-066.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -177,15 +129,7 @@ flowchart LR
 
 工作流标识 `Image to Noise`　·　菜单 `WAS Suite/Image/Generate/Noise`
 
-```mermaid
-flowchart LR
-    N["Image to Noise"]
-    A["images · IMAGE<br/>num_colors · INT<br/>black_mix · INT<br/>gaussian_mix · FLOAT<br/>另有 3 项"] -->|必填| N
-    N -->|输出| Z["image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image to Noise · 接线图](art/node-067.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -204,17 +148,7 @@ flowchart LR
 
 工作流标识 `Image Voronoi Noise Filter`　·　菜单 `WAS Suite/Image/Generate/Noise`
 
-```mermaid
-flowchart LR
-    N["Image Voronoi Noise Filter"]
-    A["width · INT<br/>height · INT<br/>density · INT<br/>modulator · INT<br/>另有 1 项"] -->|必填| N
-    B["flat · COMBO<br/>RGB_output · COMBO"] -->|可选| N
-    N -->|输出| Z["image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Voronoi Noise Filter · 接线图](art/node-068.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -233,17 +167,7 @@ flowchart LR
 
 工作流标识 `CLIPSeg Batch Masking`　·　菜单 `WAS Suite/Image/Masking`
 
-```mermaid
-flowchart LR
-    N["CLIPSeg Batch Masking"]
-    A["image_a · IMAGE<br/>image_b · IMAGE<br/>text_a · STRING<br/>text_b · STRING"] -->|必填| N
-    B["image_c · IMAGE<br/>image_d · IMAGE<br/>image_e · IMAGE<br/>image_f · IMAGE<br/>另有 4 项"] -->|可选| N
-    N -->|输出| Z["IMAGES_BATCH · IMAGE<br/>MASKS_BATCH · MASK<br/>MASK_IMAGES_BATCH · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![CLIPSeg Batch Masking · 接线图](art/node-069.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -269,17 +193,7 @@ flowchart LR
 
 工作流标识 `CLIPSeg Masking`　·　菜单 `WAS Suite/Image/Masking`
 
-```mermaid
-flowchart LR
-    N["CLIPSeg Masking"]
-    A["image · IMAGE<br/>text · STRING"] -->|必填| N
-    B["clipseg_model · CLIPSEG_MODEL"] -->|可选| N
-    N -->|输出| Z["MASK<br/>MASK_IMAGE · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![CLIPSeg Masking · 接线图](art/node-070.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

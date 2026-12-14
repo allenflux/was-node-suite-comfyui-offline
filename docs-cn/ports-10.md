@@ -1,4 +1,4 @@
-# was-node-suite-comfyui · 接线图册
+# WAS Node Suite · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-09.md)　·　[下一页](ports-11.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `Mask Smooth Region`　·　菜单 `WAS Suite/Image/Masking`
 
-```mermaid
-flowchart LR
-    N["Mask Smooth Region"]
-    A["masks · MASK<br/>sigma · FLOAT"] -->|必填| N
-    N -->|输出| Z["MASKS · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Mask Smooth Region · 接线图](art/node-091.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -43,15 +35,7 @@ flowchart LR
 
 工作流标识 `Mask Threshold Region`　·　菜单 `WAS Suite/Image/Masking`
 
-```mermaid
-flowchart LR
-    N["Mask Threshold Region"]
-    A["masks · MASK<br/>black_threshold · INT<br/>white_threshold · INT"] -->|必填| N
-    N -->|输出| Z["MASKS · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Mask Threshold Region · 接线图](art/node-092.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -66,15 +50,7 @@ flowchart LR
 
 工作流标识 `Masks Add`　·　菜单 `WAS Suite/Image/Masking`
 
-```mermaid
-flowchart LR
-    N["Masks Add"]
-    A["masks_a · MASK<br/>masks_b · MASK"] -->|必填| N
-    N -->|输出| Z["MASKS · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Masks Add · 接线图](art/node-093.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -88,15 +64,7 @@ flowchart LR
 
 工作流标识 `Masks Combine Batch`　·　菜单 `WAS Suite/Image/Masking`
 
-```mermaid
-flowchart LR
-    N["Masks Combine Batch"]
-    A["masks · MASK"] -->|必填| N
-    N -->|输出| Z["MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Masks Combine Batch · 接线图](art/node-094.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -109,17 +77,7 @@ flowchart LR
 
 工作流标识 `Masks Combine Regions`　·　菜单 `WAS Suite/Image/Masking`
 
-```mermaid
-flowchart LR
-    N["Masks Combine Regions"]
-    A["mask_a · MASK<br/>mask_b · MASK"] -->|必填| N
-    B["mask_c · MASK<br/>mask_d · MASK<br/>mask_e · MASK<br/>mask_f · MASK"] -->|可选| N
-    N -->|输出| Z["MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Masks Combine Regions · 接线图](art/node-095.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -137,15 +95,7 @@ flowchart LR
 
 工作流标识 `Masks Subtract`　·　菜单 `WAS Suite/Image/Masking`
 
-```mermaid
-flowchart LR
-    N["Masks Subtract"]
-    A["masks_a · MASK<br/>masks_b · MASK"] -->|必填| N
-    N -->|输出| Z["MASKS · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Masks Subtract · 接线图](art/node-096.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -159,15 +109,7 @@ flowchart LR
 
 工作流标识 `SAM Image Mask`　·　菜单 `WAS Suite/Image/Masking`
 
-```mermaid
-flowchart LR
-    N["SAM Image Mask"]
-    A["sam_model · SAM_MODEL<br/>sam_parameters · SAM_PARAMETERS<br/>image · IMAGE"] -->|必填| N
-    N -->|输出| Z["IMAGE<br/>MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![SAM Image Mask · 接线图](art/node-097.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -183,15 +125,7 @@ flowchart LR
 
 工作流标识 `SAM Model Loader`　·　菜单 `WAS Suite/Image/Masking`
 
-```mermaid
-flowchart LR
-    N["SAM Model Loader"]
-    A["model_size · COMBO"] -->|必填| N
-    N -->|输出| Z["SAM_MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![SAM Model Loader · 接线图](art/node-098.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -204,15 +138,7 @@ flowchart LR
 
 工作流标识 `SAM Parameters`　·　菜单 `WAS Suite/Image/Masking`
 
-```mermaid
-flowchart LR
-    N["SAM Parameters"]
-    A["points · STRING<br/>labels · STRING"] -->|必填| N
-    N -->|输出| Z["SAM_PARAMETERS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![SAM Parameters · 接线图](art/node-099.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -226,15 +152,7 @@ flowchart LR
 
 工作流标识 `SAM Parameters Combine`　·　菜单 `WAS Suite/Image/Masking`
 
-```mermaid
-flowchart LR
-    N["SAM Parameters Combine"]
-    A["sam_parameters_a · SAM_PARAMETERS<br/>sam_parameters_b · SAM_PARAMETERS"] -->|必填| N
-    N -->|输出| Z["SAM_PARAMETERS"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![SAM Parameters Combine · 接线图](art/node-100.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

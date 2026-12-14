@@ -1,4 +1,4 @@
-# was-node-suite-comfyui · 接线图册
+# WAS Node Suite · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-17.md)　·　[下一页](ports-19.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `Image Size to Number`　·　菜单 `WAS Suite/Number/Operations`
 
-```mermaid
-flowchart LR
-    N["Image Size to Number"]
-    A["image · IMAGE"] -->|必填| N
-    N -->|输出| Z["width_num · NUMBER<br/>height_num · NUMBER<br/>width_float · FLOAT<br/>height_float · FLOAT<br/>另有 2 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Size to Number · 接线图](art/node-171.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -47,15 +39,7 @@ flowchart LR
 
 工作流标识 `Latent Size to Number`　·　菜单 `WAS Suite/Number/Operations`
 
-```mermaid
-flowchart LR
-    N["Latent Size to Number"]
-    A["samples · LATENT"] -->|必填| N
-    N -->|输出| Z["tensor_w_num · NUMBER<br/>tensor_h_num · NUMBER<br/>tensor_w_float · FLOAT<br/>tensor_h_float · FLOAT<br/>另有 2 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Latent Size to Number · 接线图](art/node-172.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -73,15 +57,7 @@ flowchart LR
 
 工作流标识 `Number Operation`　·　菜单 `WAS Suite/Number/Operations`
 
-```mermaid
-flowchart LR
-    N["Number Operation"]
-    A["number_a · NUMBER<br/>number_b · NUMBER<br/>operation · COMBO"] -->|必填| N
-    N -->|输出| Z["NUMBER<br/>FLOAT<br/>INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Number Operation · 接线图](art/node-173.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -98,15 +74,7 @@ flowchart LR
 
 工作流标识 `Number to Float`　·　菜单 `WAS Suite/Number/Operations`
 
-```mermaid
-flowchart LR
-    N["Number to Float"]
-    A["number · NUMBER"] -->|必填| N
-    N -->|输出| Z["FLOAT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Number to Float · 接线图](art/node-174.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -119,15 +87,7 @@ flowchart LR
 
 工作流标识 `Number to Int`　·　菜单 `WAS Suite/Number/Operations`
 
-```mermaid
-flowchart LR
-    N["Number to Int"]
-    A["number · NUMBER"] -->|必填| N
-    N -->|输出| Z["INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Number to Int · 接线图](art/node-175.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -140,15 +100,7 @@ flowchart LR
 
 工作流标识 `Number to Seed`　·　菜单 `WAS Suite/Number/Operations`
 
-```mermaid
-flowchart LR
-    N["Number to Seed"]
-    A["number · NUMBER"] -->|必填| N
-    N -->|输出| Z["SEED"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Number to Seed · 接线图](art/node-176.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -161,15 +113,7 @@ flowchart LR
 
 工作流标识 `Number to String`　·　菜单 `WAS Suite/Number/Operations`
 
-```mermaid
-flowchart LR
-    N["Number to String"]
-    A["number · NUMBER"] -->|必填| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Number to String · 接线图](art/node-177.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -182,15 +126,7 @@ flowchart LR
 
 工作流标识 `Number to Text`　·　菜单 `WAS Suite/Number/Operations`
 
-```mermaid
-flowchart LR
-    N["Number to Text"]
-    A["number · NUMBER"] -->|必填| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Number to Text · 接线图](art/node-178.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -203,15 +139,7 @@ flowchart LR
 
 工作流标识 `KSampler (WAS)`　·　菜单 `WAS Suite/Sampling`
 
-```mermaid
-flowchart LR
-    N["KSampler (WAS)"]
-    A["model · MODEL<br/>seed · SEED<br/>steps · INT<br/>cfg · FLOAT<br/>另有 6 项"] -->|必填| N
-    N -->|输出| Z["LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![KSampler (WAS) · 接线图](art/node-179.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -233,17 +161,7 @@ flowchart LR
 
 工作流标识 `KSampler Cycle`　·　菜单 `WAS Suite/Sampling`
 
-```mermaid
-flowchart LR
-    N["KSampler Cycle"]
-    A["model · MODEL<br/>seed · INT<br/>steps · INT<br/>cfg · FLOAT<br/>另有 14 项"] -->|必填| N
-    B["secondary_model · MODEL<br/>secondary_start_cycle · INT<br/>upscale_model · UPSCALE_MODEL<br/>processor_model · UPSCALE_MODEL<br/>另有 17 项"] -->|可选| N
-    N -->|输出| Z["latent(s) · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![KSampler Cycle · 接线图](art/node-180.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

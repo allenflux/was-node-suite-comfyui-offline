@@ -1,4 +1,4 @@
-# was-node-suite-comfyui · 接线图册
+# WAS Node Suite · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-02.md)　·　[下一页](ports-04.md)
 
@@ -21,17 +21,7 @@
 
 工作流标识 `Load Image Batch`　·　菜单 `WAS Suite/IO`
 
-```mermaid
-flowchart LR
-    N["Load Image Batch"]
-    A["mode · COMBO<br/>seed · INT<br/>index · INT<br/>label · STRING<br/>另有 3 项"] -->|必填| N
-    B["filename_text_extension · COMBO"] -->|可选| N
-    N -->|输出| Z["image · IMAGE<br/>filename_text · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Load Image Batch · 接线图](art/node-021.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -52,15 +42,7 @@ flowchart LR
 
 工作流标识 `Load Text File`　·　菜单 `WAS Suite/IO`
 
-```mermaid
-flowchart LR
-    N["Load Text File"]
-    A["file_path · STRING<br/>dictionary_name · STRING"] -->|必填| N
-    N -->|输出| Z["STRING<br/>DICT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Load Text File · 接线图](art/node-022.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -75,17 +57,7 @@ flowchart LR
 
 工作流标识 `Save Text File`　·　菜单 `WAS Suite/IO`
 
-```mermaid
-flowchart LR
-    N["Save Text File"]
-    A["text · STRING<br/>path · STRING<br/>filename_prefix · STRING<br/>filename_delimiter · STRING<br/>另有 1 项"] -->|必填| N
-    B["file_extension · STRING<br/>encoding · STRING<br/>filename_suffix · STRING"] -->|可选| N
-    N --> Z["执行终点"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Save Text File · 接线图](art/node-023.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -106,15 +78,7 @@ flowchart LR
 
 工作流标识 `Image Batch`　·　菜单 `WAS Suite/Image`
 
-```mermaid
-flowchart LR
-    N["Image Batch"]
-    B["images_a · IMAGE<br/>images_b · IMAGE<br/>images_c · IMAGE<br/>images_d · IMAGE"] -->|可选| N
-    N -->|输出| Z["image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Batch · 接线图](art/node-024.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -130,15 +94,7 @@ flowchart LR
 
 工作流标识 `Image Blank`　·　菜单 `WAS Suite/Image`
 
-```mermaid
-flowchart LR
-    N["Image Blank"]
-    A["width · INT<br/>height · INT<br/>red · INT<br/>green · INT<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Blank · 接线图](art/node-025.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -155,15 +111,7 @@ flowchart LR
 
 工作流标识 `Image Blend`　·　菜单 `WAS Suite/Image`
 
-```mermaid
-flowchart LR
-    N["Image Blend"]
-    A["image_a · IMAGE<br/>image_b · IMAGE<br/>blend_percentage · FLOAT"] -->|必填| N
-    N -->|输出| Z["image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Blend · 接线图](art/node-026.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -178,15 +126,7 @@ flowchart LR
 
 工作流标识 `Image Blend by Mask`　·　菜单 `WAS Suite/Image`
 
-```mermaid
-flowchart LR
-    N["Image Blend by Mask"]
-    A["image_a · IMAGE<br/>image_b · IMAGE<br/>mask · IMAGE<br/>blend_percentage · FLOAT"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Blend by Mask · 接线图](art/node-027.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -202,15 +142,7 @@ flowchart LR
 
 工作流标识 `Image Blending Mode`　·　菜单 `WAS Suite/Image`
 
-```mermaid
-flowchart LR
-    N["Image Blending Mode"]
-    A["image_a · IMAGE<br/>image_b · IMAGE<br/>mode · COMBO<br/>blend_percentage · FLOAT"] -->|必填| N
-    N -->|输出| Z["image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Blending Mode · 接线图](art/node-028.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -226,15 +158,7 @@ flowchart LR
 
 工作流标识 `Images to Linear`　·　菜单 `WAS Suite/Image`
 
-```mermaid
-flowchart LR
-    N["Images to Linear"]
-    A["images · IMAGE"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Images to Linear · 接线图](art/node-029.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -247,15 +171,7 @@ flowchart LR
 
 工作流标识 `Images to RGB`　·　菜单 `WAS Suite/Image`
 
-```mermaid
-flowchart LR
-    N["Images to RGB"]
-    A["images · IMAGE"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Images to RGB · 接线图](art/node-030.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

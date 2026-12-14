@@ -1,4 +1,4 @@
-# was-node-suite-comfyui · 接线图册
+# WAS Node Suite · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-05.md)　·　[下一页](ports-07.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `Image fDOF Filter`　·　菜单 `WAS Suite/Image/Filter`
 
-```mermaid
-flowchart LR
-    N["Image fDOF Filter"]
-    A["image · IMAGE<br/>depth · IMAGE<br/>mode · COMBO<br/>radius · INT<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image fDOF Filter · 接线图](art/node-051.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -46,15 +38,7 @@ flowchart LR
 
 工作流标识 `Image Film Grain`　·　菜单 `WAS Suite/Image/Filter`
 
-```mermaid
-flowchart LR
-    N["Image Film Grain"]
-    A["image · IMAGE<br/>density · FLOAT<br/>intensity · FLOAT<br/>highlights · FLOAT<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Film Grain · 接线图](art/node-052.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -71,15 +55,7 @@ flowchart LR
 
 工作流标识 `Image Filter Adjustments`　·　菜单 `WAS Suite/Image/Filter`
 
-```mermaid
-flowchart LR
-    N["Image Filter Adjustments"]
-    A["image · IMAGE<br/>brightness · FLOAT<br/>contrast · FLOAT<br/>saturation · FLOAT<br/>另有 5 项"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Filter Adjustments · 接线图](art/node-053.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -100,15 +76,7 @@ flowchart LR
 
 工作流标识 `Image Gradient Map`　·　菜单 `WAS Suite/Image/Filter`
 
-```mermaid
-flowchart LR
-    N["Image Gradient Map"]
-    A["image · IMAGE<br/>gradient_image · IMAGE<br/>flip_left_right · COMBO"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Gradient Map · 接线图](art/node-054.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -123,15 +91,7 @@ flowchart LR
 
 工作流标识 `Image High Pass Filter`　·　菜单 `WAS Suite/Image/Filter`
 
-```mermaid
-flowchart LR
-    N["Image High Pass Filter"]
-    A["images · IMAGE<br/>radius · INT<br/>strength · FLOAT<br/>color_output · COMBO<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["images · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image High Pass Filter · 接线图](art/node-055.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -148,15 +108,7 @@ flowchart LR
 
 工作流标识 `Image Lucy Sharpen`　·　菜单 `WAS Suite/Image/Filter`
 
-```mermaid
-flowchart LR
-    N["Image Lucy Sharpen"]
-    A["images · IMAGE<br/>iterations · INT<br/>kernel_size · INT"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Lucy Sharpen · 接线图](art/node-056.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -171,15 +123,7 @@ flowchart LR
 
 工作流标识 `Image Median Filter`　·　菜单 `WAS Suite/Image/Filter`
 
-```mermaid
-flowchart LR
-    N["Image Median Filter"]
-    A["image · IMAGE<br/>diameter · INT<br/>sigma_color · FLOAT<br/>sigma_space · FLOAT"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Median Filter · 接线图](art/node-057.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -195,15 +139,7 @@ flowchart LR
 
 工作流标识 `Image Monitor Effects Filter`　·　菜单 `WAS Suite/Image/Filter`
 
-```mermaid
-flowchart LR
-    N["Image Monitor Effects Filter"]
-    A["image · IMAGE<br/>mode · COMBO<br/>amplitude · INT<br/>offset · INT"] -->|必填| N
-    N -->|输出| Z["image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Monitor Effects Filter · 接线图](art/node-058.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -219,15 +155,7 @@ flowchart LR
 
 工作流标识 `Image Nova Filter`　·　菜单 `WAS Suite/Image/Filter`
 
-```mermaid
-flowchart LR
-    N["Image Nova Filter"]
-    A["image · IMAGE<br/>amplitude · FLOAT<br/>frequency · FLOAT"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Nova Filter · 接线图](art/node-059.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -242,15 +170,7 @@ flowchart LR
 
 工作流标识 `Image SSAO (Ambient Occlusion)`　·　菜单 `WAS Suite/Image/Filter`
 
-```mermaid
-flowchart LR
-    N["Image SSAO (Ambient Occlusion)"]
-    A["images · IMAGE<br/>depth_images · IMAGE<br/>strength · FLOAT<br/>radius · FLOAT<br/>另有 4 项"] -->|必填| N
-    N -->|输出| Z["composited_images · IMAGE<br/>ssao_images · IMAGE<br/>specular_mask_images · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image SSAO (Ambient Occlusion) · 接线图](art/node-060.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

@@ -1,4 +1,4 @@
-# was-node-suite-comfyui · 接线图册
+# WAS Node Suite · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-13.md)　·　[下一页](ports-15.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `BLIP Model Loader`　·　菜单 `WAS Suite/Loaders`
 
-```mermaid
-flowchart LR
-    N["BLIP Model Loader"]
-    A["blip_model · STRING<br/>vqa_model_id · STRING<br/>device · COMBO"] -->|必填| N
-    N -->|输出| Z["BLIP_MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![BLIP Model Loader · 接线图](art/node-131.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -44,15 +36,7 @@ flowchart LR
 
 工作流标识 `Checkpoint Loader (Simple)`　·　菜单 `WAS Suite/Loaders`
 
-```mermaid
-flowchart LR
-    N["Checkpoint Loader (Simple)"]
-    A["ckpt_name · COMBO"] -->|必填| N
-    N -->|输出| Z["MODEL<br/>CLIP<br/>VAE<br/>NAME_STRING · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Checkpoint Loader (Simple) · 接线图](art/node-132.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -68,15 +52,7 @@ flowchart LR
 
 工作流标识 `CLIPSeg Model Loader`　·　菜单 `WAS Suite/Loaders`
 
-```mermaid
-flowchart LR
-    N["CLIPSeg Model Loader"]
-    A["model · STRING"] -->|必填| N
-    N -->|输出| Z["clipseg_model · CLIPSEG_MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![CLIPSeg Model Loader · 接线图](art/node-133.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -89,15 +65,7 @@ flowchart LR
 
 工作流标识 `Load Lora`　·　菜单 `WAS Suite/Loaders`
 
-```mermaid
-flowchart LR
-    N["Load Lora"]
-    A["model · MODEL<br/>clip · CLIP<br/>lora_name · COMBO<br/>strength_model · FLOAT<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["MODEL<br/>CLIP<br/>NAME_STRING · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Load Lora · 接线图](art/node-134.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -116,15 +84,7 @@ flowchart LR
 
 工作流标识 `Lora Loader`　·　菜单 `WAS Suite/Loaders`
 
-```mermaid
-flowchart LR
-    N["Lora Loader"]
-    A["model · MODEL<br/>clip · CLIP<br/>lora_name · COMBO<br/>strength_model · FLOAT<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["MODEL<br/>CLIP<br/>NAME_STRING · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Lora Loader · 接线图](art/node-135.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -143,15 +103,7 @@ flowchart LR
 
 工作流标识 `MiDaS Model Loader`　·　菜单 `WAS Suite/Loaders`
 
-```mermaid
-flowchart LR
-    N["MiDaS Model Loader"]
-    A["midas_model · COMBO"] -->|必填| N
-    N -->|输出| Z["midas_model · MIDAS_MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![MiDaS Model Loader · 接线图](art/node-136.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -164,15 +116,7 @@ flowchart LR
 
 工作流标识 `unCLIP Checkpoint Loader`　·　菜单 `WAS Suite/Loaders`
 
-```mermaid
-flowchart LR
-    N["unCLIP Checkpoint Loader"]
-    A["ckpt_name · COMBO"] -->|必填| N
-    N -->|输出| Z["MODEL<br/>CLIP<br/>VAE<br/>CLIP_VISION<br/>另有 1 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![unCLIP Checkpoint Loader · 接线图](art/node-137.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -189,15 +133,7 @@ flowchart LR
 
 工作流标识 `Upscale Model Loader`　·　菜单 `WAS Suite/Loaders`
 
-```mermaid
-flowchart LR
-    N["Upscale Model Loader"]
-    A["model_name · COMBO"] -->|必填| N
-    N -->|输出| Z["UPSCALE_MODEL<br/>MODEL_NAME_TEXT · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Upscale Model Loader · 接线图](art/node-138.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -211,15 +147,7 @@ flowchart LR
 
 工作流标识 `Checkpoint Loader`　·　菜单 `WAS Suite/Loaders/Advanced`
 
-```mermaid
-flowchart LR
-    N["Checkpoint Loader"]
-    A["config_name · COMBO<br/>ckpt_name · COMBO"] -->|必填| N
-    N -->|输出| Z["MODEL<br/>CLIP<br/>VAE<br/>NAME_STRING · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Checkpoint Loader · 接线图](art/node-139.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -236,15 +164,7 @@ flowchart LR
 
 工作流标识 `Diffusers Hub Model Down-Loader`　·　菜单 `WAS Suite/Loaders/Advanced`
 
-```mermaid
-flowchart LR
-    N["Diffusers Hub Model Down-Loader"]
-    A["repo_id · STRING<br/>revision · STRING"] -->|必填| N
-    N -->|输出| Z["MODEL<br/>CLIP<br/>VAE<br/>NAME_STRING · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Diffusers Hub Model Down-Loader · 接线图](art/node-140.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

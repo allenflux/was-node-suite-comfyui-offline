@@ -1,4 +1,4 @@
-# was-node-suite-comfyui · 接线图册
+# WAS Node Suite · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-21.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `Text Find and Replace`　·　菜单 `WAS Suite/Text/Search`
 
-```mermaid
-flowchart LR
-    N["Text Find and Replace"]
-    A["text · STRING<br/>find · STRING<br/>replace · STRING"] -->|必填| N
-    N -->|输出| Z["result_text · STRING<br/>replacement_count_number · NUMBER<br/>replacement_count_float · FLOAT<br/>replacement_count_int · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Text Find and Replace · 接线图](art/node-211.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -47,15 +39,7 @@ flowchart LR
 
 工作流标识 `Text Find and Replace by Dictionary`　·　菜单 `WAS Suite/Text/Search`
 
-```mermaid
-flowchart LR
-    N["Text Find and Replace by Dictionary"]
-    A["text · STRING<br/>dictionary · DICT<br/>replacement_key · STRING<br/>seed · INT"] -->|必填| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Text Find and Replace by Dictionary · 接线图](art/node-212.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -71,15 +55,7 @@ flowchart LR
 
 工作流标识 `Text Find and Replace Input`　·　菜单 `WAS Suite/Text/Search`
 
-```mermaid
-flowchart LR
-    N["Text Find and Replace Input"]
-    A["text · STRING<br/>find · STRING<br/>replace · STRING"] -->|必填| N
-    N -->|输出| Z["result_text · STRING<br/>replacement_count_number · NUMBER<br/>replacement_count_float · FLOAT<br/>replacement_count_int · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Text Find and Replace Input · 接线图](art/node-213.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -97,15 +73,7 @@ flowchart LR
 
 工作流标识 `Text Add Token by Input`　·　菜单 `WAS Suite/Text/Tokens`
 
-```mermaid
-flowchart LR
-    N["Text Add Token by Input"]
-    A["token_name · STRING<br/>token_value · STRING<br/>print_current_tokens · COMBO"] -->|必填| N
-    N --> Z["执行终点"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Text Add Token by Input · 接线图](art/node-214.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -121,15 +89,7 @@ flowchart LR
 
 工作流标识 `Text Add Tokens`　·　菜单 `WAS Suite/Text/Tokens`
 
-```mermaid
-flowchart LR
-    N["Text Add Tokens"]
-    A["tokens · STRING<br/>print_current_tokens · COMBO"] -->|必填| N
-    N --> Z["执行终点"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Text Add Tokens · 接线图](art/node-215.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -144,15 +104,7 @@ flowchart LR
 
 工作流标识 `Text Parse Tokens`　·　菜单 `WAS Suite/Text/Tokens`
 
-```mermaid
-flowchart LR
-    N["Text Parse Tokens"]
-    A["text · STRING"] -->|必填| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Text Parse Tokens · 接线图](art/node-216.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -165,15 +117,7 @@ flowchart LR
 
 工作流标识 `Bus Node`　·　菜单 `WAS Suite/Utilities`
 
-```mermaid
-flowchart LR
-    N["Bus Node"]
-    B["bus · BUS<br/>model · MODEL<br/>clip · CLIP<br/>vae · VAE<br/>另有 2 项"] -->|可选| N
-    N -->|输出| Z["bus · BUS<br/>model · MODEL<br/>clip · CLIP<br/>vae · VAE<br/>另有 2 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Bus Node · 接线图](art/node-217.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -196,17 +140,7 @@ flowchart LR
 
 工作流标识 `Hex to HSL`　·　菜单 `WAS Suite/Utilities`
 
-```mermaid
-flowchart LR
-    N["Hex to HSL"]
-    A["hex_color · STRING"] -->|必填| N
-    B["include_alpha · BOOLEAN"] -->|可选| N
-    N -->|输出| Z["hue · INT<br/>saturation · INT<br/>lightness · INT<br/>alpha · FLOAT<br/>另有 1 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Hex to HSL · 接线图](art/node-218.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -224,15 +158,7 @@ flowchart LR
 
 工作流标识 `HSL to Hex`　·　菜单 `WAS Suite/Utilities`
 
-```mermaid
-flowchart LR
-    N["HSL to Hex"]
-    A["hsl_color · STRING"] -->|必填| N
-    N -->|输出| Z["hex_color · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![HSL to Hex · 接线图](art/node-219.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -245,17 +171,7 @@ flowchart LR
 
 工作流标识 `CLIPSEG2`　·　菜单 `image/transformation`
 
-```mermaid
-flowchart LR
-    N["CLIPSEG2"]
-    A["image · IMAGE<br/>text · STRING<br/>use_cuda · BOOLEAN"] -->|必填| N
-    B["clipseg_model · CLIPSEG_MODEL"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![CLIPSEG2 · 接线图](art/node-220.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

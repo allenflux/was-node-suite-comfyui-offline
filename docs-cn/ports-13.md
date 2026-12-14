@@ -1,4 +1,4 @@
-# was-node-suite-comfyui · 接线图册
+# WAS Node Suite · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-12.md)　·　[下一页](ports-14.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `Image Resize`　·　菜单 `WAS Suite/Image/Transform`
 
-```mermaid
-flowchart LR
-    N["Image Resize"]
-    A["image · IMAGE<br/>mode · COMBO<br/>supersample · COMBO<br/>resampling · COMBO<br/>另有 3 项"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Resize · 接线图](art/node-121.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -48,15 +40,7 @@ flowchart LR
 
 工作流标识 `Image Rotate`　·　菜单 `WAS Suite/Image/Transform`
 
-```mermaid
-flowchart LR
-    N["Image Rotate"]
-    A["images · IMAGE<br/>mode · COMBO<br/>rotation · INT<br/>sampler · COMBO"] -->|必填| N
-    N -->|输出| Z["images · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Rotate · 接线图](art/node-122.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -72,15 +56,7 @@ flowchart LR
 
 工作流标识 `Image Stitch`　·　菜单 `WAS Suite/Image/Transform`
 
-```mermaid
-flowchart LR
-    N["Image Stitch"]
-    A["image_a · IMAGE<br/>image_b · IMAGE<br/>stitch · COMBO<br/>feathering · INT"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Stitch · 接线图](art/node-123.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -96,15 +72,7 @@ flowchart LR
 
 工作流标识 `Image Transpose`　·　菜单 `WAS Suite/Image/Transform`
 
-```mermaid
-flowchart LR
-    N["Image Transpose"]
-    A["image · IMAGE<br/>image_overlay · IMAGE<br/>width · INT<br/>height · INT<br/>另有 4 项"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Transpose · 接线图](art/node-124.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -124,15 +92,7 @@ flowchart LR
 
 工作流标识 `Integer place counter`　·　菜单 `WAS Suite/Integer`
 
-```mermaid
-flowchart LR
-    N["Integer place counter"]
-    A["int_input · INT"] -->|必填| N
-    N -->|输出| Z["INT_PLACES · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Integer place counter · 接线图](art/node-125.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -145,15 +105,7 @@ flowchart LR
 
 工作流标识 `Blend Latents`　·　菜单 `WAS Suite/Latent`
 
-```mermaid
-flowchart LR
-    N["Blend Latents"]
-    A["latent_a · LATENT<br/>latent_b · LATENT<br/>operation · COMBO<br/>blend · FLOAT"] -->|必填| N
-    N -->|输出| Z["LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Blend Latents · 接线图](art/node-126.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -169,15 +121,7 @@ flowchart LR
 
 工作流标识 `Latent Batch`　·　菜单 `WAS Suite/Latent`
 
-```mermaid
-flowchart LR
-    N["Latent Batch"]
-    B["latent_a · LATENT<br/>latent_b · LATENT<br/>latent_c · LATENT<br/>latent_d · LATENT"] -->|可选| N
-    N -->|输出| Z["latent · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Latent Batch · 接线图](art/node-127.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -193,15 +137,7 @@ flowchart LR
 
 工作流标识 `Latent Noise Injection`　·　菜单 `WAS Suite/Latent/Generate`
 
-```mermaid
-flowchart LR
-    N["Latent Noise Injection"]
-    A["samples · LATENT<br/>noise_std · FLOAT"] -->|必填| N
-    N -->|输出| Z["LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Latent Noise Injection · 接线图](art/node-128.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -215,15 +151,7 @@ flowchart LR
 
 工作流标识 `Latent Upscale by Factor (WAS)`　·　菜单 `WAS Suite/Latent/Transform`
 
-```mermaid
-flowchart LR
-    N["Latent Upscale by Factor (WAS)"]
-    A["samples · LATENT<br/>mode · COMBO<br/>factor · FLOAT<br/>align · COMBO"] -->|必填| N
-    N -->|输出| Z["LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Latent Upscale by Factor (WAS) · 接线图](art/node-129.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -239,15 +167,7 @@ flowchart LR
 
 工作流标识 `Tensor Batch to Image`　·　菜单 `WAS Suite/Latent/Transform`
 
-```mermaid
-flowchart LR
-    N["Tensor Batch to Image"]
-    A["images_batch · IMAGE<br/>batch_image_number · INT"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Tensor Batch to Image · 接线图](art/node-130.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

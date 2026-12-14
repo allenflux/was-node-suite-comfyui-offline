@@ -1,4 +1,4 @@
-# was-node-suite-comfyui · 接线图册
+# WAS Node Suite · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-15.md)　·　[下一页](ports-17.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `Logic Boolean Primitive`　·　菜单 `WAS Suite/Logic`
 
-```mermaid
-flowchart LR
-    N["Logic Boolean Primitive"]
-    A["boolean · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["BOOLEAN"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Logic Boolean Primitive · 接线图](art/node-151.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -42,15 +34,7 @@ flowchart LR
 
 工作流标识 `Logic Comparison AND`　·　菜单 `WAS Suite/Logic`
 
-```mermaid
-flowchart LR
-    N["Logic Comparison AND"]
-    A["boolean_a · BOOLEAN<br/>boolean_b · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["BOOLEAN"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Logic Comparison AND · 接线图](art/node-152.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -64,15 +48,7 @@ flowchart LR
 
 工作流标识 `Logic Comparison OR`　·　菜单 `WAS Suite/Logic`
 
-```mermaid
-flowchart LR
-    N["Logic Comparison OR"]
-    A["boolean_a · BOOLEAN<br/>boolean_b · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["BOOLEAN"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Logic Comparison OR · 接线图](art/node-153.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -86,15 +62,7 @@ flowchart LR
 
 工作流标识 `Logic Comparison XOR`　·　菜单 `WAS Suite/Logic`
 
-```mermaid
-flowchart LR
-    N["Logic Comparison XOR"]
-    A["boolean_a · BOOLEAN<br/>boolean_b · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["BOOLEAN"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Logic Comparison XOR · 接线图](art/node-154.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -108,15 +76,7 @@ flowchart LR
 
 工作流标识 `Logic NOT`　·　菜单 `WAS Suite/Logic`
 
-```mermaid
-flowchart LR
-    N["Logic NOT"]
-    A["boolean · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["BOOLEAN"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Logic NOT · 接线图](art/node-155.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -129,15 +89,7 @@ flowchart LR
 
 工作流标识 `Lora Input Switch`　·　菜单 `WAS Suite/Logic`
 
-```mermaid
-flowchart LR
-    N["Lora Input Switch"]
-    A["model_a · MODEL<br/>clip_a · CLIP<br/>model_b · MODEL<br/>clip_b · CLIP<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["MODEL<br/>CLIP"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Lora Input Switch · 接线图](art/node-156.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -155,15 +107,7 @@ flowchart LR
 
 工作流标识 `Model Input Switch`　·　菜单 `WAS Suite/Logic`
 
-```mermaid
-flowchart LR
-    N["Model Input Switch"]
-    A["model_a · MODEL<br/>model_b · MODEL<br/>boolean · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Model Input Switch · 接线图](art/node-157.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -178,15 +122,7 @@ flowchart LR
 
 工作流标识 `Number Input Condition`　·　菜单 `WAS Suite/Logic`
 
-```mermaid
-flowchart LR
-    N["Number Input Condition"]
-    A["number_a · NUMBER<br/>number_b · NUMBER<br/>return_boolean · COMBO<br/>comparison · COMBO"] -->|必填| N
-    N -->|输出| Z["NUMBER<br/>FLOAT<br/>INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Number Input Condition · 接线图](art/node-158.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -204,15 +140,7 @@ flowchart LR
 
 工作流标识 `Number Input Switch`　·　菜单 `WAS Suite/Logic`
 
-```mermaid
-flowchart LR
-    N["Number Input Switch"]
-    A["number_a · NUMBER<br/>number_b · NUMBER<br/>boolean · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["NUMBER<br/>FLOAT<br/>INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Number Input Switch · 接线图](art/node-159.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -229,17 +157,7 @@ flowchart LR
 
 工作流标识 `Text Contains`　·　菜单 `WAS Suite/Logic`
 
-```mermaid
-flowchart LR
-    N["Text Contains"]
-    A["text · STRING<br/>sub_text · STRING"] -->|必填| N
-    B["case_insensitive · BOOLEAN"] -->|可选| N
-    N -->|输出| Z["BOOLEAN"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Text Contains · 接线图](art/node-160.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
