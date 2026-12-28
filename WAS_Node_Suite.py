@@ -55,7 +55,6 @@ import json
 import nodes
 import math
 import numpy as np
-from numba import jit
 import os
 import random
 import re
@@ -390,30 +389,23 @@ def isAllowedFilepath(x):
 
 # Freeze PIP modules
 def packages(versions=False):
-    import sys
-    import subprocess
-    try:
-        result = _om.skip_runtime_pip([sys.executable, '-m', 'pip', 'freeze'], stderr=subprocess.STDOUT)
-        lines = result.decode().splitlines()
-        return [line if versions else line.split('==')[0] for line in lines]
-    except subprocess.CalledProcessError as e:
-        print("An error occurred while fetching packages:", e.output.decode())
-        return []
+    """Read installed distribution metadata without launching an installer."""
+    from importlib.metadata import distributions
 
-def install_package(package, uninstall_first: Union[List[str], str] = None):
-    if os.getenv("WAS_BLOCK_AUTO_INSTALL", 'False').lower() in ('true', '1', 't'):
-        cstr(f"Preventing package install of '{package}' due to WAS_BLOCK_INSTALL env").msg.print()
-    else:
-        if uninstall_first is None:
-            return
+    installed = {}
+    for distribution in distributions():
+        name = distribution.metadata.get("Name")
+        if name:
+            installed.setdefault(name, distribution.version)
+    return [f"{name}=={installed[name]}" if versions else name
+            for name in sorted(installed, key=str.casefold)]
 
-        if isinstance(uninstall_first, str):
-            uninstall_first = [uninstall_first]
-
-        cstr(f"Uninstalling {', '.join(uninstall_first)}..")
-        _om.skip_runtime_pip([sys.executable, '-s', '-m', 'pip', 'uninstall', *uninstall_first])
-        cstr("Installing package...").msg.print()
-        _om.skip_runtime_pip([sys.executable, '-s', '-m', 'pip', '-q', 'install', package])
+def install_package(package, uninstall_first=None):
+    """No package installation or removal in the offline edition."""
+    import importlib.util
+    name = {"scikit-learn": "sklearn", "gitpython": "git", "git+https://github.com/ltdrdata/img2texture.git": "img2texture"}.get(package, package)
+    if importlib.util.find_spec(name) is None:
+        raise RuntimeError(f"WAS 该功能需要 {package}，当前离线环境缺少 {name}。请选择已内置该功能的节点版本，运行时不会安装依赖。")
 
 # Tensor to PIL
 def tensor2pil(image):
@@ -462,7 +454,7 @@ def sam2tensor(image):
 
 # Median Filter
 def medianFilter(img, diameter, sigmaColor, sigmaSpace):
-    import cv2 as cv
+    from ._offline_cv2 import cv2 as cv
     diameter = int(diameter)
     sigmaColor = int(sigmaColor)
     sigmaSpace = int(sigmaSpace)
@@ -515,22 +507,26 @@ def download_file(url, filename=None, path=None):
         filename = url.split('/')[-1]
     if not path:
         path = '.'
-    save_path = os.path.join(path, filename)
-    response = requests.get(url, stream=True)
-    if response.status_code == requests.codes.ok:
-        file_size = int(response.headers.get('Content-Length', 0))
-        with open(save_path, 'wb') as file:
-            with tqdm(total=file_size, unit='B', unit_scale=True, unit_divisor=1024) as progress:
-                for chunk in response.iter_content(chunk_size=1024):
-                    file.write(chunk)
-                    progress.update(len(chunk))
+    from ._safe_net import bounded_download_to_file
+    save_path = os.path.join(path, os.path.basename(filename))
+    try:
+        bounded_download_to_file(
+            url,
+            save_path,
+            connect_timeout=10,
+            read_timeout=30,
+            total_timeout=300,
+            max_bytes=512 * 1024 * 1024,
+            allow_redirects=False,
+            trust_env=False,
+            validate_ssrf=True,
+            allow_env_vars=("WAS_ALLOWED_HTTP_HOSTS",),
+        )
         print(f"Downloaded file saved at: {save_path}")
         return True
-    elif response.status_code == requests.codes.not_found:
-        cstr("Error: File not found.").error.print()
-    else:
-        cstr(f"Error: Failed to download file. Status code: {response.status_code}").error.print()
-    return False
+    except Exception as _dl_err:
+        cstr(f"Error: Failed to download file: {_dl_err}").error.print()
+        return False
 
 # NSP Function
 
@@ -667,7 +663,6 @@ def parse_dynamic_prompt(prompt, seed):
 
 # Ambient Occlusion Factor
 
-@jit(nopython=True)
 def calculate_ambient_occlusion_factor(rgb_normalized, depth_normalized, height, width, radius):
     occlusion_array = np.zeros((height, width), dtype=np.uint8)
 
@@ -689,13 +684,12 @@ def calculate_ambient_occlusion_factor(rgb_normalized, depth_normalized, height,
                 occlusion_factor = np.maximum(0, depth_diff).mean() + np.maximum(0, np.sum(rgb_diff, axis=2)).mean()
 
             occlusion_value = int(255 - occlusion_factor * 255)
-            occlusion_array[y, x] = occlusion_value
+            occlusion_array[y, x] = occlusion_value % 256
 
     return occlusion_array
 
 # Direct Occlusion Factor
 
-@jit(nopython=True)
 def calculate_direct_occlusion_factor(rgb_normalized, depth_normalized, height, width, radius):
     occlusion_array = np.empty((int(height), int(width)), dtype=np.uint8)
     depth_normalized = depth_normalized[:, :, 0]
@@ -723,10 +717,12 @@ def calculate_direct_occlusion_factor(rgb_normalized, depth_normalized, height, 
                 occlusion_factor = np.maximum(0, depth_diff).mean() + np.maximum(0, np.sum(np.abs(rgb_diff), axis=2)).mean()
 
             occlusion_value = int(occlusion_factor * 255)
-            occlusion_array[y, x] = occlusion_value
+            occlusion_array[y, x] = occlusion_value % 256
 
     occlusion_min = np.min(occlusion_array)
     occlusion_max = np.max(occlusion_array)
+    if occlusion_max == occlusion_min:
+        return np.zeros_like(occlusion_array)
     occlusion_scaled = ((occlusion_array - occlusion_min) / (occlusion_max - occlusion_min) * 255).astype(np.uint8)
 
     return occlusion_scaled
@@ -1133,7 +1129,7 @@ class WAS_Tools_Class():
 
     def morph_images(self, images, steps=10, max_size=512, loop=None, still_duration=30, duration=0.1, output_path='output', filename="morph", filetype="GIF"):
 
-        import cv2
+        from ._offline_cv2 import cv2
         import imageio
 
         output_file = os.path.abspath(os.path.join(os.path.join(*output_path.split('/')), filename))
@@ -1205,7 +1201,7 @@ class WAS_Tools_Class():
 
         def write(self, image, gif_path):
 
-            import cv2
+            from ._offline_cv2 import cv2
 
             if not os.path.isfile(gif_path):
                 with Image.new("RGBA", image.size) as new_gif:
@@ -1364,7 +1360,7 @@ class WAS_Tools_Class():
             return ""
 
         def create_video(self, image_folder, video_path):
-            import cv2
+            from ._offline_cv2 import cv2
             from tqdm import tqdm
 
             image_paths = sorted([os.path.join(image_folder, f) for f in os.listdir(image_folder)
@@ -1448,7 +1444,7 @@ class WAS_Tools_Class():
             return resized
 
         def generate_transition_frames(self, img1, img2, num_frames):
-            import cv2
+            from ._offline_cv2 import cv2
             if img1 is None and img2 is None:
                 return []
 
@@ -1472,7 +1468,7 @@ class WAS_Tools_Class():
             return frame_sequence
 
         def pil2cv(self, img):
-            import cv2
+            from ._offline_cv2 import cv2
             img = np.array(img)
             img = cv2.cvtColor(img, cv2.COLOR_RGB2BGR)
             return img
@@ -1594,20 +1590,19 @@ class WAS_Tools_Class():
 
         @staticmethod
         def arbitrary_region(image, size, threshold=128):
-            from skimage.measure import label, regionprops
+            from scipy.ndimage import label
             image = image.convert("L")
             binary_image = image.point(lambda x: 255 if x > threshold else 0, mode="1")
-            labeled_image = label(np.array(binary_image))
-            regions = regionprops(labeled_image)
+            labeled_image, count = label(np.asarray(binary_image), np.ones((3, 3), dtype=bool))
+            areas = np.bincount(labeled_image.ravel(), minlength=count+1)[1:]
 
             image_area = binary_image.size[0] * binary_image.size[1]
             scaled_size = size * image_area / 10000
 
-            filtered_regions = [region for region in regions if region.area >= scaled_size]
-            if len(filtered_regions) > 0:
-                filtered_regions.sort(key=lambda region: region.area)
-                smallest_region = filtered_regions[0]
-                region_mask = (labeled_image == smallest_region.label).astype(np.uint8) * 255
+            keep = np.flatnonzero(areas >= scaled_size)
+            if keep.size:
+                smallest = keep[np.argmin(areas[keep])] + 1
+                region_mask = (labeled_image == smallest).astype(np.uint8) * 255
                 result = Image.fromarray(region_mask, mode="L")
                 return result
 
@@ -2032,17 +2027,14 @@ class WAS_Tools_Class():
 
     def perlin_noise(self, width, height, octaves, persistence, scale, seed=None):
 
-        @jit(nopython=True)
         def fade(t):
             return 6 * t**5 - 15 * t**4 + 10 * t**3
 
 
-        @jit(nopython=True)
         def lerp(t, a, b):
             return a + t * (b - a)
 
 
-        @jit(nopython=True)
         def grad(hash, x, y, z):
             h = hash & 15
             u = x if h < 8 else y
@@ -2050,7 +2042,6 @@ class WAS_Tools_Class():
             return (u if (h & 1) == 0 else -u) + (v if (h & 2) == 0 else -v)
 
 
-        @jit(nopython=True)
         def noise(x, y, z, p):
             X = np.int32(np.floor(x)) & 255
             Y = np.int32(np.floor(y)) & 255
@@ -2113,22 +2104,18 @@ class WAS_Tools_Class():
 
     def perlin_power_fractal(self, width, height, octaves, persistence, lacunarity, exponent, scale, seed=None):
 
-        @jit(nopython=True)
         def fade(t):
             return 6 * t**5 - 15 * t**4 + 10 * t**3
 
-        @jit(nopython=True)
         def lerp(t, a, b):
             return a + t * (b - a)
 
-        @jit(nopython=True)
         def grad(hash, x, y, z):
             h = hash & 15
             u = x if h < 8 else y
             v = y if h < 4 else (x if h == 12 or h == 14 else z)
             return (u if (h & 1) == 0 else -u) + (v if (h & 2) == 0 else -v)
 
-        @jit(nopython=True)
         def noise(x, y, z, p):
             X = np.int32(np.floor(x)) & 255
             Y = np.int32(np.floor(y)) & 255
@@ -2370,10 +2357,13 @@ class WAS_Tools_Class():
         return self.fig2img(plt)
 
     def generate_palette(self, img, n_colors=16, cell_size=128, padding=0, font_path=None, font_size=15, mode='chart'):
-        if 'scikit-learn' not in packages():
-            install_package('scikit-learn')
-
-        from sklearn.cluster import KMeans
+        try:
+            from sklearn.cluster import KMeans
+        except (ImportError, OSError) as error:
+            raise RuntimeError(
+                "WAS Image Generate Color Palette requires scikit-learn. Install a matching scikit-learn wheel "
+                "and its dependencies in the ComfyUI Python environment."
+            ) from error
 
         img = img.resize((img.width // 2, img.height // 2), resample=Image.BILINEAR)
         pixels = np.array(img)
@@ -2435,9 +2425,18 @@ class WAS_Tools_Class():
         palette = Image.new('RGB', palette_size, color='white')
         draw = ImageDraw.Draw(palette)
         if font_path:
-            font = ImageFont.truetype(font_path, font_size)
+            try:
+                font = ImageFont.truetype(font_path, font_size)
+            except OSError as error:
+                raise ValueError(
+                    f"WAS Image Generate Color Palette cannot read the font at {font_path}. "
+                    "Replace it with a licensed TrueType font or remove that file to use Pillow's default."
+                ) from error
         else:
-            font = ImageFont.load_default()
+            try:
+                font = ImageFont.load_default(size=font_size)
+            except TypeError:
+                font = ImageFont.load_default()
 
         hex_palette = []
         for i, (color, _) in enumerate(sorted_colors):
@@ -2470,11 +2469,12 @@ class WAS_Tools_Class():
         return palette, '\n'.join(hex_palette)
 
 
-from transformers import BlipProcessor, BlipForConditionalGeneration, BlipForQuestionAnswering
+
 
 class BlipWrapper:
     def __init__(self, caption_model_id="Salesforce/blip-image-captioning-base", vqa_model_id="Salesforce/blip-vqa-base", device="cuda", cache_dir=None):
         self.device = torch.device(device='cuda' if device == "cuda" and torch.cuda.is_available() else 'cpu')
+        from transformers import BlipProcessor, BlipForConditionalGeneration, BlipForQuestionAnswering
         self.caption_processor = _om.guarded_hf_call(BlipProcessor.from_pretrained, caption_model_id, cache_dir=cache_dir)
         self.caption_model = _om.guarded_hf_call(BlipForConditionalGeneration.from_pretrained, caption_model_id, cache_dir=cache_dir).to(self.device)
         self.vqa_processor = _om.guarded_hf_call(BlipProcessor.from_pretrained, vqa_model_id, cache_dir=cache_dir)
@@ -3183,7 +3183,7 @@ class WAS_Image_Crop_Face:
 
     def crop_face(self, image, cascade_name=None, padding=0.25):
 
-        import cv2
+        from ._offline_cv2 import cv2
 
         img = np.array(image.convert('RGB'))
 
@@ -4006,7 +4006,7 @@ class WAS_Image_Morph_GIF_Writer:
                 "duration_ms": ("FLOAT", {"default":0.1, "min":0.1, "max":60000.0, "step":0.1}),
                 "loops": ("INT", {"default":0, "min":0, "max":100, "step":1}),
                 "max_size": ("INT", {"default":512, "min":128, "max":1280, "step":1}),
-                "output_path": ("STRING", {"default": comfy_paths.output_directory, "multiline": False}),
+                "output_path": ("STRING", {"default": ".", "multiline": False}),
                 "filename": ("STRING", {"default": "morph_writer", "multiline": False}),
             }
         }
@@ -4022,13 +4022,13 @@ class WAS_Image_Morph_GIF_Writer:
     CATEGORY = "WAS Suite/Animation/Writer"
 
     def write_to_morph_gif(self, image, transition_frames=10, image_delay_ms=10, duration_ms=0.1, loops=0, max_size=512,
-                            output_path="./ComfyUI/output", filename="morph"):
+                            output_path=".", filename="morph"):
 
         if 'imageio' not in packages():
             install_package("imageio")
 
-        if output_path.strip() in [None, "", "."]:
-            output_path = "./ComfyUI/output"
+        if not output_path:
+            output_path = "."
 
         if image is None:
             image = pil2tensor(Image.new("RGB", (512, 512), (0, 0, 0))).unsqueeze(0)
@@ -4044,8 +4044,8 @@ class WAS_Image_Morph_GIF_Writer:
             duration_ms = 60000.0
 
         tokens = TextTokens()
-        output_path = os.path.abspath(os.path.join(*tokens.parseTokens(output_path).split('/')))
-        output_file = os.path.join(output_path, tokens.parseTokens(filename) + '.gif')
+        output_path = str(output_subdirectory(tokens.parseTokens(output_path)))
+        output_file = os.path.join(output_path, single_filename(tokens.parseTokens(filename)) + ".gif")
 
         if not os.path.exists(output_path):
             os.makedirs(output_path, exist_ok=True)
@@ -6557,7 +6557,7 @@ class WAS_Canny_Filter:
 
     def Canny_detector(self, img, weak_th=None, strong_th=None):
 
-        import cv2
+        from ._offline_cv2 import cv2
 
         img = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
         img = cv2.GaussianBlur(img, (5, 5), 1.4)
@@ -6690,7 +6690,7 @@ class WAS_Image_fDOF:
 
     def fdof_composite(self, image, depth, radius, samples, mode):
 
-        import cv2 as cv
+        from ._offline_cv2 import cv2 as cv
 
         # Convert tensor to a PIL Image
         tensor_images = []
@@ -7193,19 +7193,17 @@ class WAS_Image_Direct_Occlusion:
         return ( composited, occlusions, occlusion_masks, light_sources )
 
     def find_light_source(self, rgb_normalized, threshold):
-        from skimage.measure import regionprops
-        from skimage import measure
+        from scipy import ndimage
         rgb_uint8 = (rgb_normalized * 255).astype(np.uint8)
         rgb_to_grey = Image.fromarray(rgb_uint8, mode="RGB")
         dominant = self.dominant_region(rgb_to_grey, threshold)
         grayscale_image = np.array(dominant.convert("L"), dtype=np.float32) / 255.0
-        regions = measure.label(grayscale_image > 0)
+        regions, count = ndimage.label(grayscale_image > 0, np.ones((3, 3), dtype=bool))
 
-        if np.max(regions) > 0:
-            region_sums = measure.regionprops(regions, intensity_image=grayscale_image)
-            brightest_region = max(region_sums, key=lambda r: r.mean_intensity)
-            light_y, light_x = brightest_region.centroid
-            light_mask = (regions == brightest_region.label).astype(np.uint8)
+        if count:
+            means = ndimage.mean(grayscale_image, regions, np.arange(1, count+1))
+            light_mask = (regions == np.argmax(means) + 1).astype(np.uint8)
+            light_y, light_x = ndimage.center_of_mass(light_mask)
             light_mask_cluster = light_mask
         else:
             light_x, light_y = np.nan, np.nan
@@ -7634,14 +7632,33 @@ class WAS_Image_Send_HTTP:
             images_to_send.append(
                 (request_field_name, (f"image_{idx}.png", byte_io, "image/png"))
             )
-        request = requests.Request(url=url, method=method_type.upper(),
+        from ._safe_net import validate_remote_url
+        safe_url = validate_remote_url(url, allow_env_vars=("WAS_ALLOWED_HTTP_HOSTS",), block_private=True)
+        request = requests.Request(url=safe_url, method=method_type.upper(),
                                    headers=additional_request_headers,
                                    files=images_to_send)
         prepped = request.prepare()
-        session = requests.Session()
-
-        response = session.send(prepped)
-        return (response.status_code, response.text,)
+        import time as _time
+        _deadline = _time.monotonic() + 60.0
+        _max_resp = 16 * 1024 * 1024
+        with requests.Session() as session:
+            session.trust_env = False
+            with session.send(prepped, timeout=(10, 30), stream=True, allow_redirects=False) as response:
+                _cl = response.headers.get("Content-Length")
+                if _cl and str(_cl).strip().isdigit() and int(str(_cl).strip()) > _max_resp:
+                    raise ValueError("HTTP response exceeds 16 MiB limit.")
+                _buf = bytearray()
+                for _chunk in response.iter_content(chunk_size=65536):
+                    if _time.monotonic() > _deadline:
+                        raise TimeoutError("HTTP response exceeded 60s wall-clock limit.")
+                    if not _chunk:
+                        continue
+                    _buf.extend(_chunk)
+                    if len(_buf) > _max_resp:
+                        raise ValueError("HTTP response exceeds 16 MiB limit.")
+                _status = response.status_code
+                _text = _buf.decode(response.encoding or "utf-8", errors="replace")
+        return (_status, _text,)
 
 
 # LOAD IMAGE NODE
@@ -7678,6 +7695,8 @@ class WAS_Load_Image:
             i = self.download_image(image_path)
             i = ImageOps.exif_transpose(i)
         else:
+            from ._safe_was_io import IMAGE_EXTS, resolve_was_read_path
+            image_path = str(resolve_was_read_path(image_path, allow_exts=IMAGE_EXTS, include_temp=True))
             try:
                 i = Image.open(image_path)
                 i = ImageOps.exif_transpose(i)
@@ -7710,10 +7729,21 @@ class WAS_Load_Image:
         return (image, mask, filename)
 
     def download_image(self, url):
+        from ._safe_net import bounded_download_bytes
         try:
-            response = requests.get(url)
-            response.raise_for_status()
-            img = Image.open(BytesIO(response.content))
+            payload = bounded_download_bytes(
+                url,
+                connect_timeout=10,
+                read_timeout=30,
+                total_timeout=60,
+                max_bytes=64 * 1024 * 1024,
+                allow_redirects=False,
+                trust_env=False,
+                validate_ssrf=True,
+                allow_env_vars=("WAS_ALLOWED_HTTP_HOSTS",),
+                block_private=True,
+            )
+            img = Image.open(BytesIO(payload))
             return img
         except requests.exceptions.HTTPError as errh:
             cstr(f"HTTP Error: ({url}): {errh}").error.print()
@@ -7728,8 +7758,10 @@ class WAS_Load_Image:
     def IS_CHANGED(cls, image_path):
         if image_path.startswith('http'):
             return float("NaN")
+        from ._safe_was_io import IMAGE_EXTS, resolve_was_read_path
+        safe_p = resolve_was_read_path(image_path, allow_exts=IMAGE_EXTS, include_temp=True)
         m = hashlib.sha256()
-        with open(image_path, 'rb') as f:
+        with open(safe_p, 'rb') as f:
             m.update(f.read())
         return m.digest().hex()
 
@@ -8969,6 +9001,8 @@ class MiDaS_Model_Loader:
             midas_type = model_path
         else:
             cstr("Downloading and loading MiDaS Model...").msg.print()
+        if not os.path.exists(model_path) and os.environ.get("COMFYUI_OFFLINE_ALLOW_DOWNLOAD", "").strip() != "1":
+            raise FileNotFoundError(f"Missing local MiDaS checkpoint {model_path}; set COMFYUI_OFFLINE_ALLOW_DOWNLOAD=1 to download.")
         midas = torch.hub.load("intel-isl/MiDaS", midas_model, trust_repo=True)
         device = torch.device("cpu")
 
@@ -9020,7 +9054,7 @@ class MiDaS_Depth_Approx:
         if not MIDAS_INSTALLED:
             self.install_midas()
 
-        import cv2 as cv
+        from ._offline_cv2 import cv2 as cv
 
         if midas_model:
 
@@ -9047,6 +9081,8 @@ class MiDaS_Depth_Approx:
                 midas_type = model_path
             else:
                 cstr("Downloading and loading MiDaS Model...").msg.print()
+            if not os.path.exists(model_path) and os.environ.get("COMFYUI_OFFLINE_ALLOW_DOWNLOAD", "").strip() != "1":
+                raise FileNotFoundError(f"Missing local MiDaS checkpoint {model_path}; set COMFYUI_OFFLINE_ALLOW_DOWNLOAD=1 to download.")
             midas = torch.hub.load("intel-isl/MiDaS", midas_type, trust_repo=True)
 
             cstr(f"MiDaS is using device: {device}").msg.print()
@@ -9154,7 +9190,7 @@ class MiDaS_Background_Foreground_Removal:
         if not MIDAS_INSTALLED:
             self.install_midas()
 
-        import cv2 as cv
+        from ._offline_cv2 import cv2 as cv
 
         # Convert the input image tensor to a numpy and PIL Image
         i = 255. * image.cpu().numpy().squeeze()
@@ -9164,6 +9200,9 @@ class MiDaS_Background_Foreground_Removal:
 
         cstr("Downloading and loading MiDaS Model...").msg.print()
         torch.hub.set_dir(self.midas_dir)
+        _midas_hub = os.path.join(self.midas_dir, "intel-isl_MiDaS_master")
+        if not os.path.isdir(_midas_hub) and os.environ.get("COMFYUI_OFFLINE_ALLOW_DOWNLOAD", "").strip() != "1":
+            raise FileNotFoundError(f"Missing local MiDaS cache {_midas_hub}; set COMFYUI_OFFLINE_ALLOW_DOWNLOAD=1 to download.")
         midas = torch.hub.load("intel-isl/MiDaS", midas_model, trust_repo=True)
         device = torch.device("cuda") if torch.cuda.is_available(
         ) and use_cpu == 'false' else torch.device("cpu")
@@ -9644,10 +9683,11 @@ class WAS_KSampler_Cycle:
 
     @staticmethod
     def unsharp_filter(image, radius=2, amount=1.0):
-        from skimage.filters import unsharp_mask
+        from scipy.ndimage import gaussian_filter
         img_array = np.array(image)
         img_array = img_array / 255.0
-        sharpened = unsharp_mask(img_array, radius=radius, amount=amount, channel_axis=2)
+        blur = gaussian_filter(img_array, sigma=(radius, radius, 0), mode="reflect")
+        sharpened = np.clip(img_array + amount * (img_array - blur), 0.0, 1.0)
         sharpened = (sharpened * 255.0).astype(np.uint8)
         sharpened_pil = Image.fromarray(sharpened)
 
@@ -10861,16 +10901,16 @@ class WAS_Text_Save:
 
     def save_text_file(self, text, path, filename_prefix='ComfyUI', filename_delimiter='_', 
                        filename_number_padding=4, file_extension='.txt', encoding='utf-8', filename_suffix=''):
+        from ._safe_was_io import resolve_was_write_dir, validate_was_write_ext
         tokens = TextTokens()
-        path = tokens.parseTokens(path)
-        filename_prefix = tokens.parseTokens(filename_prefix)
+        path = str(resolve_was_write_dir(tokens.parseTokens(path)))
+        file_extension = validate_was_write_ext(file_extension)
+        filename_prefix = os.path.basename(tokens.parseTokens(filename_prefix)).replace("..", "_") or "ComfyUI"
+        filename_suffix = os.path.basename(str(filename_suffix or "")).replace("..", "_")
+        filename_delimiter = str(filename_delimiter or "").replace("/", "_").replace("\\", "_").replace("..", "_")
 
         if not os.path.exists(path):
-            cstr(f"The path `{path}` doesn't exist! Creating it...").warning.print()
-            try:
-                os.makedirs(path, exist_ok=True)
-            except OSError as e:
-                cstr(f"The path `{path}` could not be created! Is there write access?\n{e}").error.print()
+            os.makedirs(path, exist_ok=True)
 
         if text.strip() == '':
             cstr(f"There is no text specified to save! Text is empty.").error.print()
@@ -10878,7 +10918,7 @@ class WAS_Text_Save:
         delimiter = filename_delimiter
         number_padding = int(filename_number_padding)
         filename = self.generate_filename(path, filename_prefix, delimiter, number_padding, file_extension, filename_suffix)
-        file_path = os.path.join(path, filename)
+        file_path = os.path.join(path, os.path.basename(filename))
 
         if isAllowedFilepath(file_path):
             self.write_text_file(file_path, text, encoding)
@@ -11222,7 +11262,8 @@ class WAS_Text_Load_From_File:
     CATEGORY = "WAS Suite/IO"
 
     def load_file(self, file_path='', dictionary_name='[filename]]'):
-
+        from ._safe_was_io import TEXT_READ_EXTS, resolve_was_read_path
+        file_path = str(resolve_was_read_path(file_path, allow_exts=TEXT_READ_EXTS))
         filename = ( os.path.basename(file_path).split('.', 1)[0]
             if '.' in os.path.basename(file_path) else os.path.basename(file_path) )
         if dictionary_name != '[filename]':
@@ -11271,9 +11312,11 @@ class WAS_Text_Load_Line_From_File:
         if kwargs['mode'] != 'index':
             return float("NaN")
         else:
+            from ._safe_was_io import TEXT_READ_EXTS, resolve_was_read_path
             m = hashlib.sha256()
-            if os.path.exists(kwargs['file_path']):
-                with open(kwargs['file_path'], 'rb') as f:
+            safe_p = resolve_was_read_path(kwargs['file_path'], allow_exts=TEXT_READ_EXTS)
+            if safe_p.is_file():
+                with open(safe_p, 'rb') as f:
                     m.update(f.read())
                 return m.digest().hex()
             else:
@@ -11305,6 +11348,8 @@ class WAS_Text_Load_Line_From_File:
         if file_path == '':
             cstr("No file path specified.").error.print()
             return ('', {dictionary_name: []})
+        from ._safe_was_io import TEXT_READ_EXTS, resolve_was_read_path
+        file_path = str(resolve_was_read_path(file_path, allow_exts=TEXT_READ_EXTS))
 
         if not os.path.exists(file_path):
             cstr(f"The path `{file_path}` specified cannot be found.").error.print()
@@ -11475,8 +11520,9 @@ class WAS_Text_Random_Prompt:
             query = random.choice(["portrait","landscape","anime","superhero","animal","nature","scenery"])
         url = f"https://lexica.art/api/v1/search?q={query}"
         try:
-            response = requests.get(url)
-            data = response.json()
+            from ._safe_net import bounded_download_bytes
+            _raw = bounded_download_bytes(url, connect_timeout=10, read_timeout=20, total_timeout=30, max_bytes=16 * 1024 * 1024, allow_redirects=True, validate_ssrf=True)
+            data = json.loads(_raw.decode("utf-8"))
             images = data.get("images", [])
             if not images:
                 return "404 not found error"
@@ -11973,6 +12019,8 @@ class WAS_SAM_Model_Loader:
             install_package("gitpython")
 
         if not os.path.exists(os.path.join(WAS_SUITE_ROOT, 'repos'+os.sep+'SAM')):
+            if os.environ.get("COMFYUI_OFFLINE_ALLOW_DOWNLOAD", "").strip() != "1":
+                raise FileNotFoundError("Missing local SAM repo (repos/SAM); online git clone is disabled by default.")
             from git.repo.base import Repo
             cstr("Installing SAM...").msg.print()
             Repo.clone_from('https://github.com/facebookresearch/segment-anything', os.path.join(WAS_SUITE_ROOT, 'repos'+os.sep+'SAM'))
@@ -11985,9 +12033,13 @@ class WAS_SAM_Model_Loader:
 
         sam_file = os.path.join(sam_dir, model_filename)
         if not os.path.exists(sam_file):
+            from ._safe_net import bounded_download_to_file
             cstr("Selected SAM model not found. Downloading...").msg.print()
-            r = requests.get(model_url, allow_redirects=True)
-            open(sam_file, 'wb').write(r.content)
+            bounded_download_to_file(
+                model_url, sam_file, connect_timeout=10, read_timeout=30,
+                total_timeout=600, max_bytes=4 * 1024 * 1024 * 1024,
+                allow_redirects=True, validate_ssrf=True,
+            )
 
         from segment_anything import build_sam_vit_h, build_sam_vit_l, build_sam_vit_b
 
@@ -12621,9 +12673,14 @@ class WAS_True_Random_Number:
             "id": 1
         }
 
-        response = requests.post(url, headers=headers, data=json.dumps(payload))
-        if response.status_code == 200:
-            data = response.json()
+        from ._safe_net import bounded_download_bytes
+        _st, _hdrs, _raw = bounded_download_bytes(
+            url, method="POST", headers=headers, data=json.dumps(payload),
+            connect_timeout=10, read_timeout=20, total_timeout=30, max_bytes=4 * 1024 * 1024,
+            raise_for_status=False, return_response_meta=True,
+        )
+        if _st == 200:
+            data = json.loads(_raw.decode("utf-8"))
             if "result" in data:
                 return data["result"]["random"]["data"], float(data["result"]["random"]["data"]), int(data["result"]["random"]["data"])
 
@@ -14246,6 +14303,9 @@ class WAS_Video_Frame_Dump:
 
 # CACHING
 
+from ._offline_was_cache import output_subdirectory, read_cache, save_cache, single_filename
+
+
 class WAS_Cache:
     def __init__(self):
         pass
@@ -14254,12 +14314,12 @@ class WAS_Cache:
     def INPUT_TYPES(cls):
         return {
             "required": {
-                "latent_suffix": ("STRING", {"default": str(random.randint(999999, 99999999))+"_cache", "multiline":False}),
-                "image_suffix": ("STRING", {"default": str(random.randint(999999, 99999999))+"_cache", "multiline":False}),
-                "conditioning_suffix": ("STRING", {"default": str(random.randint(999999, 99999999))+"_cache", "multiline":False}),
+                "latent_suffix": ("STRING", {"default": "auto", "multiline":False}),
+                "image_suffix": ("STRING", {"default": "auto", "multiline":False}),
+                "conditioning_suffix": ("STRING", {"default": "auto", "multiline":False}),
             },
             "optional": {
-                "output_path": ("STRING", {"default": os.path.join(WAS_SUITE_ROOT, 'cache'), "multiline": False}),
+                "output_path": ("STRING", {"default": "was_cache", "multiline": False}),
                 "latent": ("LATENT",),
                 "image": ("IMAGE",),
                 "conditioning": ("CONDITIONING",),
@@ -14274,47 +14334,18 @@ class WAS_Cache:
     CATEGORY = "WAS Suite/IO"
 
     def cache_input(self, latent_suffix="_cache", image_suffix="_cache", conditioning_suffix="_cache", output_path=None, latent=None, image=None, conditioning=None):
-
-        if 'joblib' not in packages():
-            install_package('joblib')
-
-        import joblib
-
-        output = os.path.join(WAS_SUITE_ROOT, 'cache')
-        if output_path:
-            if output_path.strip() not in ['', 'none', 'None']:
-                output = output_path
-        if not os.path.isabs(output):
-            output = os.path.abspath(output)
-        if not os.path.exists(output):
-            os.makedirs(output, exist_ok=True)
-
-        l_filename = ""
-        i_filename = ""
-        c_filename = ""
-
         tokens = TextTokens()
-        output = tokens.parseTokens(output)
-
-        if latent != None:
-            l_filename = f'{tokens.parseTokens(latent_suffix)}.latent'
-            out_file = os.path.join(output, l_filename)
-            joblib.dump(latent, out_file)
-            cstr(f"Latent saved to: {out_file}").msg.print()
-
-        if image != None:
-            i_filename = f'{tokens.parseTokens(image_suffix)}.image'
-            out_file = os.path.join(output, i_filename)
-            joblib.dump(image, out_file)
-            cstr(f"Tensor batch saved to: {out_file}").msg.print()
-
-        if conditioning != None:
-            c_filename = f'{tokens.parseTokens(conditioning_suffix)}.conditioning'
-            out_file = os.path.join(output, c_filename)
-            joblib.dump(conditioning, os.path.join(output, out_file))
-            cstr(f"Conditioning saved to: {out_file}").msg.print()
-
-        return (l_filename, i_filename, c_filename)
+        value = (output_path or "").strip()
+        output = output_subdirectory(tokens.parseTokens(value) if value not in {"", "none", "None"} else "was_cache")
+        output.mkdir(parents=True, exist_ok=True)
+        saved = []
+        for kind, suffix, item in (
+            ("latent", latent_suffix, latent),
+            ("image", image_suffix, image),
+            ("conditioning", conditioning_suffix, conditioning),
+        ):
+            saved.append(save_cache(output, tokens.parseTokens(suffix), kind, item) if item is not None else "")
+        return tuple(saved)
 
 
 class WAS_Load_Cache:
@@ -14338,37 +14369,7 @@ class WAS_Load_Cache:
     CATEGORY = "WAS Suite/IO"
 
     def load_cache(self, latent_path=None, image_path=None, conditioning_path=None):
-
-        if 'joblib' not in packages():
-            install_package('joblib')
-
-        import joblib
-
-        input_path = os.path.join(WAS_SUITE_ROOT, 'cache')
-
-        latent = None
-        image = None
-        conditioning = None
-
-        if latent_path not in ["",None]:
-            if os.path.exists(latent_path):
-                latent = joblib.load(latent_path)
-            else:
-                cstr(f"Unable to locate cache file {latent_path}").error.print()
-
-        if image_path not in ["",None]:
-            if os.path.exists(image_path):
-                image = joblib.load(image_path)
-            else:
-                cstr(f"Unable to locate cache file {image_path}").msg.print()
-
-        if conditioning_path not in ["",None]:
-            if os.path.exists(conditioning_path):
-                conditioning = joblib.load(conditioning_path)
-            else:
-                cstr(f"Unable to locate cache file {conditioning_path}").error.print()
-
-        return (latent, image, conditioning)
+        return (read_cache(latent_path), read_cache(image_path), read_cache(conditioning_path))
 
 
 # SAMPLES PASS STAT SYSTEM
@@ -14736,64 +14737,7 @@ if os.path.exists(BKAdvCLIP_dir):
     if NODE_CLASS_MAPPINGS.__contains__("CLIPTextEncode (BlenderNeko Advanced + NSP)"):
         cstr('`CLIPTextEncode (BlenderNeko Advanced + NSP)` node enabled under `WAS Suite/Conditioning` menu.').msg.print()
 
-# opencv-python-headless handling
-installed_packages = packages()
-opencv_candidates = ['opencv-python', 'opencv-python-headless', 'opencv-contrib-python', 'opencv-contrib-python-headless']
-if any(package in installed_packages for package in opencv_candidates):
-    try:
-        import cv2
-        build_info = ' '.join(cv2.getBuildInformation().split())
-        if "FFMPEG: YES" in build_info:
-            if was_config.__contains__('show_startup_junk'):
-                if was_config['show_startup_junk']:
-                    cstr("OpenCV Python FFMPEG support is enabled").msg.print()
-            if was_config.__contains__('ffmpeg_bin_path'):
-                if was_config['ffmpeg_bin_path'] == "/path/to/ffmpeg":
-                    cstr(f"`ffmpeg_bin_path` is not set in `{WAS_CONFIG_FILE}` config file. Will attempt to use system ffmpeg binaries if available.").warning.print()
-                else:
-                    if was_config.__contains__('show_startup_junk'):
-                        if was_config['show_startup_junk']:
-                            cstr(f"`ffmpeg_bin_path` is set to: {was_config['ffmpeg_bin_path']}").msg.print()
-        else:
-            cstr(f"OpenCV Python FFMPEG support is not enabled\033[0m. OpenCV Python FFMPEG support, and FFMPEG binaries is required for video writing.").warning.print()
-    except ImportError:
-        cstr("OpenCV Python module cannot be found. Attempting install...").warning.print()
-        install_package(
-            package='opencv-python-headless[ffmpeg]',
-            uninstall_first=['opencv-python', 'opencv-python-headless[ffmpeg]']
-        )
-        try:
-            import cv2
-            cstr("OpenCV Python installed.").msg.print()
-        except ImportError:
-            cstr("OpenCV Python module still cannot be imported. There is a system conflict.").error.print()
-else:
-    install_package('opencv-python-headless[ffmpeg]')
-    try:
-        import cv2
-        cstr("OpenCV Python installed.").msg.print()
-    except ImportError:
-        cstr("OpenCV Python module still cannot be imported. There is a system conflict.").error.print()
-
-# scipy handling
-if 'scipy' not in packages():
-    install_package('scipy')
-    try:
-        import scipy
-    except ImportError as e:
-        cstr("Unable to import tools for certain masking procedures.").msg.print()
-        print(e)
-
-# scikit-image handling
-try:
-    import skimage
-except ImportError as e:
-    install_package(
-        package='scikit-image',
-        uninstall_first=['scikit-image']
-    )
-    import skimage
-
+# Optional libraries are loaded by the functions that use them.
 was_conf = getSuiteConfig()
 
 # Suppress warnings
